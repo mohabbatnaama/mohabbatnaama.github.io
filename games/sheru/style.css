@@ -1,0 +1,29 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#120d0b;overflow:hidden;color:#f7efe6;
+  font-family:system-ui,"Noto Sans Devanagari",sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#app{position:fixed;inset:0;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;left:0;right:0;top:calc(var(--mn-head,0px) + env(safe-area-inset-top,0px));padding:10px 12px 0;z-index:6;pointer-events:none}
+#hud .row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800}
+#lives{color:#ff7a6b;font-size:18px;letter-spacing:2px}
+#dist{font-size:20px;color:#ffd9a0}
+#coins{font-size:16px;color:#ffe08a}
+#lvl{margin-top:4px;font-size:12px;color:#c9b3a4;text-align:center}
+.screen{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  padding:26px 22px;background:radial-gradient(120% 80% at 50% 0%,rgba(66,38,18,.94),rgba(18,13,11,.97) 60%)}
+.screen.hide{display:none}
+.screen h1{margin:0 0 10px;font-size:36px;letter-spacing:1px;background:linear-gradient(180deg,#ffe9c7,#ffb95e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0 0 16px;max-width:420px;color:#d3bfae;font-size:14px;line-height:1.7}
+.stats{display:flex;gap:26px;margin:2px 0 18px}
+.stats b{display:block;font-size:24px;color:#ffd9a0}
+.stats span{font-size:11px;color:#a08d7d}
+.big{border:0;border-radius:999px;padding:15px 34px;font-family:inherit;font-size:17px;font-weight:800;
+  background:linear-gradient(180deg,#e08a2a,#a85a12);color:#1a1008;box-shadow:0 10px 26px rgba(224,138,42,.36)}
+.big:active{transform:translateY(1px)}
+.hint{margin-top:14px;font-size:12px;color:#9c8878;max-width:350px;line-height:1.6}
+#pad{position:absolute;left:0;right:0;bottom:18px;z-index:7;display:flex;justify-content:space-between;align-items:flex-end;padding:0 16px;gap:10px}
+.pad-btn{border:1px solid rgba(255,217,160,.35);background:rgba(255,255,255,.07);color:#ffe9c7;
+  font-family:inherit;font-size:16px;font-weight:800;border-radius:50%;width:74px;height:74px}
+.pad-btn.jump{background:rgba(255,170,80,.22);border-color:rgba(255,170,80,.55);width:86px;height:86px}
+.pad-btn.roar{background:rgba(220,80,60,.22);border-color:rgba(220,80,60,.5);width:64px;height:64px;font-size:13px}
+.pad-btn:disabled{opacity:.4}

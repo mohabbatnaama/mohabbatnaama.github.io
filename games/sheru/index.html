@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1a1210">
+<title>शेरू · मोहब्बत नामा</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="brand.css">
+<script>window.MN={"game":"शेरू 3D","version":"0.1","email":"mohabbatnaamastudio@proton.me","home":"../../"};</script>
+</head>
+<body class="mn-dark">
+<div id="app">
+  <div id="hud">
+    <div class="row">
+      <div id="lives">❤❤❤</div>
+      <div id="dist">0 मी</div>
+      <div id="coins">🪙 0</div>
+    </div>
+    <div id="lvl">लेवल 1</div>
+  </div>
+  <canvas id="cv"></canvas>
+
+  <div id="menu" class="screen">
+    <h1>शेरू</h1>
+    <p class="lead">जंगल में दौड़ लगाओ — पत्थर और लट्ठों से बचो, सिक्के बटोरो, शिकारी को दहाड़ से डराओ।</p>
+    <div class="stats"><div><b id="m-best">0</b><span>सबसे दूर (मी)</span></div><div><b id="m-coins">0</b><span>सबसे ज़्यादा सिक्के</span></div></div>
+    <button id="btn-play" class="big">दौड़ शुरू करो</button>
+    <div class="hint">नीचे बाएँ-दाएँ तीर से रास्ता बदलो · ऊपर का तीर या बीच का बटन = कूद · दहाड़ बटन = पास के शिकारी भागते हैं</div>
+  </div>
+
+  <div id="over" class="screen hide">
+    <h1 id="ov-title">दौड़ खत्म</h1>
+    <p id="ov-text" class="lead"></p>
+    <button id="btn-retry" class="big">फिर दौड़ो</button>
+  </div>
+
+  <div id="pad">
+    <button id="btn-left" class="pad-btn">◀</button>
+    <button id="btn-jump" class="pad-btn jump">कूद</button>
+    <button id="btn-right" class="pad-btn">▶</button>
+    <button id="btn-roar" class="pad-btn roar">दहाड़</button>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+<script src="brand.js"></script>
+</body>
+</html>
