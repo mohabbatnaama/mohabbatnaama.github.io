@@ -19,8 +19,17 @@
   <h1>खेल चुनो</h1>
   <p class="sub">सारे गेम मोबाइल के ब्राउज़र में सीधे चलते हैं। कोई ऐप डाउनलोड करने की ज़रूरत नहीं।</p>
 
+  <section class="appband" id="appband">
+    <div class="apptxt">
+      <h3>ऐप में भी खेलो</h3>
+      <p>सारे गेम एक ही ऐप में — बिना इंटरनेट चलते हैं, कोई विज्ञापन नहीं।</p>
+      <p class="steps">डाउनलोड करो → "अनजान स्रोत से इंस्टॉल" की इजाज़त दो → इंस्टॉल करो</p>
+    </div>
+    <a class="dl" href="mohabbatnaama-games.apk" download="mohabbatnaama-games.apk">ऐप डाउनलोड करो (APK) · 929 KB</a>
+  </section>
+
   <div class="grid">
-    <a class="card" href="games/raftaar/">
+    <a class="card" href="games/raftaar/index.html">
       <img src="img/raftaar.jpg" alt="रफ़्तार">
       <div class="body">
         <h2>रफ़्तार <span class="badge">3D</span></h2>
@@ -29,7 +38,7 @@
       </div>
     </a>
 
-    <a class="card" href="games/sapua/">
+    <a class="card" href="games/sapua/index.html">
       <img src="img/sapua.jpg" alt="सपुआ 3D">
       <div class="body">
         <h2>सपुआ 3D <span class="badge">3D</span></h2>
@@ -38,7 +47,7 @@
       </div>
     </a>
 
-    <a class="card" href="games/morcha/">
+    <a class="card" href="games/morcha/index.html">
       <img src="img/morcha.jpg" alt="मोर्चा">
       <div class="body">
         <h2>मोर्चा 3D <span class="badge">3D</span></h2>
@@ -47,7 +56,7 @@
       </div>
     </a>
 
-    <a class="card" href="games/carrom/">
+    <a class="card" href="games/carrom/index.html">
       <img src="img/carrom.jpg" alt="कैरम">
       <div class="body">
         <h2>कैरम</h2>
@@ -56,7 +65,7 @@
       </div>
     </a>
 
-    <a class="card" href="games/ludo/">
+    <a class="card" href="games/ludo/index.html">
       <img src="img/ludo.jpg" alt="लूडो">
       <div class="body">
         <h2>लूडो</h2>
@@ -65,7 +74,7 @@
       </div>
     </a>
 
-    <a class="card" href="games/sheru/">
+    <a class="card" href="games/sheru/index.html">
       <img src="img/sheru.jpg" alt="शेरू 3D">
       <div class="body">
         <h2>शेरू 3D <span class="badge">3D</span></h2>
@@ -92,5 +101,8 @@
     <div><a href="mailto:mohabbatnaamastudio@proton.me">mohabbatnaamastudio@proton.me</a></div>
   </div>
 </footer>
+<script>
+  if (location.protocol === 'file:') { var b = document.getElementById('appband'); if (b) b.style.display = 'none'; }
+</script>
 </body>
 </html>

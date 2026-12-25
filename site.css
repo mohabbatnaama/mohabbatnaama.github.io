@@ -40,3 +40,14 @@ h1{font-size:22px;margin:0 0 6px}
 footer{margin-top:28px;border-top:1px solid var(--line);padding:18px 0 34px;color:#7d6b76;font-size:13px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 footer a{color:var(--gold);text-decoration:none}
+
+.appband{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,#241a2e,#1b1424);border:1px solid #4a3a5c;border-radius:16px;
+  padding:16px 18px;margin:0 0 18px}
+.appband h3{margin:0 0 4px;font-size:16px;color:#ffd9a0}
+.appband p{margin:0;color:#b9a8c0;font-size:13px;line-height:1.6}
+.appband .steps{color:#8f7f9a;font-size:12px;margin-top:4px}
+.appband .dl{background:linear-gradient(180deg,#37b26a,#1f7a45);color:#fff;text-decoration:none;
+  font-weight:800;font-size:15px;padding:14px 22px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 8px 22px rgba(55,178,106,.32)}
+.appband .dl:active{transform:translateY(1px)}
