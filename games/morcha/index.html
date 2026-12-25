@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#140f18">
+<title>मोर्चा · मोहब्बत नामा</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="brand.css">
+<script>window.MN={"game":"मोर्चा 3D","version":"0.1","email":"mohabbatnaamastudio@proton.me","home":"../../"};</script>
+</head>
+<body class="mn-dark">
+<div id="app">
+  <div id="hud">
+    <div class="hud-row">
+      <div id="hud-hp"><i></i><span>100</span></div>
+      <div id="hud-mid"><b id="hud-level">लेवल 1</b><em id="hud-wave">लहर 1/3</em></div>
+      <div id="hud-score">0</div>
+    </div>
+    <div id="hud-weapon">पिस्तौल</div>
+  </div>
+
+  <canvas id="cv"></canvas>
+
+  <div id="menu" class="screen">
+    <h1>मोर्चा</h1>
+    <p class="lead">तीन-आयामी मैदान, उभरे दुश्मन, रोशनी और परछाई। बाएँ अंगूठे से चलो, दाएँ से निशाना लगाओ — गोली अपने आप चलती है।</p>
+    <div class="stats"><div><b id="m-best">0</b><span>सबसे अच्छा स्कोर</span></div><div><b id="m-lvl">1</b><span>खुला लेवल</span></div></div>
+    <button id="btn-play" class="big">खेलना शुरू करो</button>
+    <div class="hint">लहर पूरी करो → अगला लेवल। हर दो लेवल पर बॉस। नया हथियार भी मिलता है।</div>
+  </div>
+
+  <div id="over" class="screen hide">
+    <h1 id="ov-title">मोर्चा टूट गया</h1>
+    <p id="ov-text" class="lead"></p>
+    <button id="btn-retry" class="big">फिर से खेलो</button>
+  </div>
+
+  <div id="clear" class="screen hide">
+    <h1>लेवल पूरा</h1>
+    <p id="cl-text" class="lead"></p>
+    <button id="btn-next" class="big">अगला लेवल</button>
+  </div>
+
+  <div id="sticks">
+    <div id="stickL" class="stick"><div class="knob"></div></div>
+    <div id="stickR" class="stick fire"><div class="knob"></div></div>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+<script src="brand.js"></script>
+</body>
+</html>

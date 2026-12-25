@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>कैरम · मोहब्बत नामा</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="brand.css">
+<script>window.MN={"game":"कैरम","version":"1.0","email":"mohabbatnaamastudio@proton.me","home":"../../"};</script>
+</head>
+<body>
+<div id="root">
+  <div class="cr-wrap">
+    <section id="menu" class="cr-panel">
+      <h1 class="cr-title">कैरम</h1>
+      <p class="cr-lead">निशाना लगाओ, अपने सफ़ेद गोटियाँ जेब में डालो। हर लेवल में शॉट कम, जेब छोटी। जीतो और नए स्ट्राइकर व बोर्ड खोलो।</p>
+      <div id="levels" class="cr-levels"></div>
+      <p class="cr-foot" id="progress-note"></p>
+    </section>
+
+    <section id="game" class="cr-game hidden">
+      <div class="cr-hud">
+        <span id="hud-level">लेवल 1</span>
+        <span id="hud-target">0/3</span>
+        <span id="hud-shots">8 शॉट</span>
+      </div>
+      <div class="cr-stage">
+        <canvas id="board" width="600" height="600"></canvas>
+      </div>
+      <p class="cr-hint" id="hint">स्ट्राइकर को खींचकर निशाना बनाओ, छोड़ो और मारो</p>
+      <button class="cr-btn ghost" id="quit">लेवल सूची</button>
+    </section>
+
+    <div id="result" class="cr-over hidden">
+      <div class="cr-card">
+        <h2 id="result-title">लेवल पूरा!</h2>
+        <p id="result-text"></p>
+        <div class="cr-row">
+          <button class="cr-btn" id="next">अगला लेवल</button>
+          <button class="cr-btn ghost" id="retry">फिर से</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+<script src="brand.js"></script>
+</body>
+</html>

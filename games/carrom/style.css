@@ -1,0 +1,29 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#f4efec;font-family:system-ui,"Noto Sans Devanagari",sans-serif;color:#2c1b25;-webkit-tap-highlight-color:transparent;user-select:none}
+#root{height:100%}
+.cr-wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 10px 14px;overflow-y:auto}
+.cr-panel{width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;flex:0 0 auto}
+.cr-title{margin:6px 0 0;font-size:26px;text-align:center;letter-spacing:.5px}
+.cr-lead{margin:0;font-size:13.5px;line-height:1.55;color:#6b5560;text-align:center}
+.cr-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.lv{border:1px solid #e2d3c8;background:#fffaf6;border-radius:12px;padding:9px 6px;text-align:center;font-family:inherit;color:#2c1b25}
+.lv b{display:block;font-size:15px}
+.lv span{display:block;font-size:11px;color:#7a6a62;margin-top:2px}
+.lv.done{background:#eef5ec;border-color:#bfd8bb}
+.lv.locked{opacity:.45}
+.lv .tick{font-size:11px;color:#3c7a4b}
+.cr-foot{margin:2px 0 0;text-align:center;font-size:12px;color:#7a6a62}
+.cr-game{width:100%;max-width:420px;display:flex;flex-direction:column;gap:8px;flex:0 0 auto;margin:auto 0}
+.cr-hud{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#5a3c30}
+.cr-stage{width:100%;aspect-ratio:1/1;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(80,50,40,.18)}
+canvas{width:100%;height:100%;display:block;touch-action:none}
+.cr-hint{margin:0;text-align:center;font-size:12px;color:#7a6a62;min-height:16px}
+.cr-btn{border:0;border-radius:12px;padding:12px 14px;font-family:inherit;font-size:14px;font-weight:700;background:#b0243a;color:#fff}
+.cr-btn.ghost{background:#efe4db;color:#5a3c30}
+.cr-over{position:fixed;inset:0;background:rgba(28,18,24,.45);display:flex;align-items:center;justify-content:center;padding:18px;z-index:60}
+.cr-card{background:#fffaf6;border-radius:16px;padding:18px;max-width:340px;width:100%;text-align:center}
+.cr-card h2{margin:0 0 6px;font-size:20px}
+.cr-card p{margin:0 0 12px;font-size:13.5px;color:#6b5560;line-height:1.5}
+.cr-row{display:flex;gap:8px}
+.cr-row .cr-btn{flex:1}
+.hidden{display:none!important}

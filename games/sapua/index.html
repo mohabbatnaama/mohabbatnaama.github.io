@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>सपुआ 3D · मोहब्बत नामा</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="brand.css">
+<script>window.MN={"game":"सपुआ 3D","version":"0.1","email":"mohabbatnaamastudio@proton.me","home":"../../"};</script>
+</head>
+<body>
+<div id="root">
+  <div class="sp-wrap">
+    <section id="menu" class="sp-menu">
+      <h1 class="sp-title">सपुआ 3D</h1>
+      <p class="sp-lead">तीन-आयामी बोर्ड, उभरती साँप और रोशनी-परछाई। खाओ, बढ़ो, दीवारों से बचो। जितना आगे, उतनी तेज़ रफ़्तार।</p>
+      <div class="sp-stats" id="stats"></div>
+      <button class="sp-btn" id="play">खेलना शुरू करो</button>
+      <p class="sp-tip">स्क्रीन पर उँगली घुमाओ या नीचे के तीर दबाओ</p>
+    </section>
+
+    <section id="game" class="sp-game hidden">
+      <div class="sp-hud">
+        <span id="hud-score">0</span>
+        <span id="hud-level">लेवल 1</span>
+        <span id="hud-best">सबसे अच्छा 0</span>
+      </div>
+      <div class="sp-stage"><canvas id="cv"></canvas></div>
+      <div class="sp-pad">
+        <button data-dir="up">▲</button>
+        <div class="sp-pad-row">
+          <button data-dir="left">◀</button>
+          <button data-dir="down">▼</button>
+          <button data-dir="right">▶</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="over" class="sp-over hidden">
+      <div class="sp-card">
+        <h2 id="over-title">खेल ख़त्म</h2>
+        <p id="over-text"></p>
+        <button class="sp-btn" id="again">फिर खेलो</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+<script src="brand.js"></script>
+</body>
+</html>
