@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0e1a2a">
+<title>चिड़िया · मोहब्बत नामा</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="brand.css">
+<script>window.MN={"game":"चिड़िया","version":"1.0","email":"mohabbatnaamastudio@proton.me","home":"../../index.html"};</script>
+</head>
+<body class="mn-dark">
+<div id="app">
+  <div id="hud">
+    <div class="row">
+      <div id="lives">❤❤❤</div>
+      <div id="score">0</div>
+      <div id="best">सबसे अच्छा 0</div>
+    </div>
+    <div id="lvl">लेवल 1</div>
+  </div>
+  <canvas id="cv"></canvas>
+
+  <div id="menu" class="screen">
+    <h1>चिड़िया</h1>
+    <p class="lead">आसमान में उड़ान भरो — नलियों के बीच से निकलो, पंख फड़फड़ाओ, और जितना दूर जाओगे उतनी रफ़्तार बढ़ेगी।</p>
+    <div class="stats"><div><b id="m-best">0</b><span>सबसे ज़्यादा अंक</span></div><div><b id="m-pipes">0</b><span>सबसे ज़्यादा नलियाँ</span></div></div>
+    <button id="btn-play" class="big">उड़ान शुरू करो</button>
+    <div class="hint">स्क्रीन पर कहीं भी दबाओ या स्पेस दबाओ — चिड़िया ऊपर उठती है। तीन जान हैं, टकराने पर एक जाती है।</div>
+  </div>
+
+  <div id="over" class="screen hide">
+    <h1 id="ov-title">उड़ान खत्म</h1>
+    <p id="ov-text" class="lead"></p>
+    <button id="btn-retry" class="big">फिर उड़ो</button>
+  </div>
+
+  <div id="tap">दबाओ — पंख फड़फड़ाओ</div>
+</div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+<script src="brand.js"></script>
+</body>
+</html>
