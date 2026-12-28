@@ -9,7 +9,7 @@ var save = { best:0, level:1 };
 try { var s = JSON.parse(localStorage.getItem(SAVE)||'{}'); save.best = s.best||0; save.level = s.level||1; } catch(e){}
 function persist(){ try{ localStorage.setItem(SAVE, JSON.stringify(save)); }catch(e){} }
 
-var Z_MIN = 4.4, Z_MAX = 6.8, FISH_Y = -0.12;
+var Z_MIN = 4.6, Z_MAX = 7.0, FISH_Y = -0.05, HOOK_X = -0.55;
 var tmpV = new T.Vector3();
 
 var S = {
@@ -28,7 +28,7 @@ scene.background = new T.Color(0xa8d4ee);
 scene.fog = new T.Fog(0xcfe6f5, 30, 80);
 
 var camera = new T.PerspectiveCamera(50, 1, 0.1, 300);
-camera.position.set(0, 5.5, -1.5);
+camera.position.set(0, 3.0, -1.5);
 camera.lookAt(0, 0.8, 5.5);
 
 function resize(){
@@ -42,7 +42,7 @@ window.addEventListener('resize', resize);
   var c = document.createElement('canvas'); c.width = 8; c.height = 256;
   var g = c.getContext('2d');
   var gr = g.createLinearGradient(0,0,0,256);
-  gr.addColorStop(0,'#2f6fa8'); gr.addColorStop(0.6,'#9cc8e2'); gr.addColorStop(1,'#eaf4fa');
+  gr.addColorStop(0,'#1f5f9e'); gr.addColorStop(0.45,'#4f8fc0'); gr.addColorStop(0.8,'#8dbfdb'); gr.addColorStop(1,'#a9cfe4');
   g.fillStyle = gr; g.fillRect(0,0,8,256);
   var dome = new T.Mesh(new T.SphereGeometry(190, 24, 16),
     new T.MeshBasicMaterial({ map:new T.CanvasTexture(c), side:T.BackSide, fog:false }));
@@ -75,7 +75,7 @@ function waterTex(){
   return new T.CanvasTexture(c);
 }
 var water = new T.Mesh(new T.PlaneGeometry(70, 70),
-  new T.MeshStandardMaterial({ map:waterTex(), transparent:true, opacity:0.88, roughness:0.25, metalness:0.2 }));
+  new T.MeshStandardMaterial({ map:waterTex(), transparent:true, opacity:0.58, roughness:0.25, metalness:0.2 }));
 water.rotation.x = -Math.PI/2; water.position.set(0, 0, 12);
 scene.add(water);
 
@@ -85,14 +85,19 @@ bed.rotation.x = -Math.PI/2; bed.position.set(0, -2.2, 12);
 scene.add(bed);
 
 (function shore(){
-  var sand = new T.Mesh(new T.BoxGeometry(70, 1.0, 8),
-    new T.MeshStandardMaterial({ color:0xcbb488, roughness:1 }));
-  sand.position.set(0, 0.25, 18.5); sand.receiveShadow = true; scene.add(sand);
-  var hillMat = new T.MeshStandardMaterial({ color:0x74a078, roughness:1 });
-  for (var i=0;i<7;i++){
-    var h = new T.Mesh(new T.SphereGeometry(4 + Math.random()*4, 14, 10), hillMat);
-    h.position.set(-24 + i*8 + Math.random()*3, 0.3, 25 + Math.random()*5);
-    h.scale.y = 0.5; scene.add(h);
+  var bank = new T.Mesh(new T.BoxGeometry(70, 1.2, 7),
+    new T.MeshStandardMaterial({ color:0x5f8f46, roughness:1 }));
+  bank.position.set(0, 0.30, 21.5); bank.receiveShadow = true; scene.add(bank);
+  var edge = new T.Mesh(new T.BoxGeometry(70, 0.30, 0.6),
+    new T.MeshStandardMaterial({ color:0x7c8a4c, roughness:1 }));
+  edge.position.set(0, 0.08, 18.1); edge.receiveShadow = true; scene.add(edge);
+  var reedM = new T.MeshStandardMaterial({ color:0x4d7a33, roughness:1 });
+  for (var r=0;r<40;r++){
+    var h = 0.35 + Math.random()*0.75;
+    var reed = new T.Mesh(new T.ConeGeometry(0.07, h, 5), reedM);
+    reed.position.set(-26 + r*1.32 + Math.random()*0.8, 0.16 + h/2, 18.0 + Math.random()*0.9);
+    reed.rotation.z = (Math.random()-0.5)*0.25;
+    scene.add(reed);
   }
   for (var t=0;t<13;t++){
     var g = new T.Group();
@@ -103,7 +108,7 @@ scene.add(bed);
       new T.MeshStandardMaterial({ color:0x3f7a35, roughness:1 }));
     leaf.position.y = 2.4;
     g.add(trunk, leaf);
-    g.position.set(-26 + t*4.4 + Math.random()*2, 0.6, 19 + Math.random()*3.5);
+    g.position.set(-26 + t*4.4 + Math.random()*2, 0.85, 21.8 + Math.random()*3.5);
     scene.add(g);
   }
 })();
@@ -112,11 +117,11 @@ scene.add(bed);
   var wood = new T.MeshStandardMaterial({ color:0x8a5a2f, roughness:0.9 });
   var dark = new T.MeshStandardMaterial({ color:0x5d3a1c, roughness:0.95 });
   for (var i=0;i<5;i++){
-    var plank = new T.Mesh(new T.BoxGeometry(1.9, 0.14, 0.42), i%2 ? wood : dark);
-    plank.position.set(0, 0.30, -0.4 + i*0.46);
+    var plank = new T.Mesh(new T.BoxGeometry(1.25, 0.14, 0.42), i%2 ? wood : dark);
+    plank.position.set(0.62, 0.30, 1.5 + i*0.46);
     plank.castShadow = true; plank.receiveShadow = true; scene.add(plank);
   }
-  [[-0.85,-0.5],[0.85,-0.5],[-0.85,1.4],[0.85,1.4]].forEach(function(q){
+  [[0.05,1.4],[1.19,1.4],[0.05,3.2],[1.19,3.2]].forEach(function(q){
     var post = new T.Mesh(new T.CylinderGeometry(0.07,0.09,2.2,8), dark);
     post.position.set(q[0], -0.7, q[1]); post.castShadow = true; scene.add(post);
   });
@@ -161,7 +166,8 @@ var rod = null, rodTip = null;
   rod.add(rodTip);
 })();
 scene.add(man);
-man.position.set(0.35, 0.37, 1.45);
+man.scale.setScalar(0.84);
+man.position.set(0.66, 0.37, 2.60);
 
 var hook = new T.Group();
 (function(){
@@ -180,7 +186,7 @@ var lineGeo = new T.BufferGeometry().setFromPoints([new T.Vector3(0,2.6,1.5), ne
 var line = new T.Line(lineGeo, new T.LineBasicMaterial({ color:0xf8fbfd, transparent:true, opacity:0.9 }));
 scene.add(line);
 
-var guideGeo = new T.BufferGeometry().setFromPoints([new T.Vector3(0,0.03,Z_MIN), new T.Vector3(0,0.03,Z_MAX)]);
+var guideGeo = new T.BufferGeometry().setFromPoints([new T.Vector3(HOOK_X,0.03,Z_MIN), new T.Vector3(HOOK_X,0.03,Z_MAX)]);
 var guide = new T.Line(guideGeo, new T.LineBasicMaterial({ color:0xffffff, transparent:true, opacity:0.28 }));
 scene.add(guide);
 
@@ -189,16 +195,16 @@ function makeFish(size){
   var g = new T.Group();
   var col = FISH_COLORS[Math.floor(Math.random()*FISH_COLORS.length)];
   var mat = new T.MeshStandardMaterial({ color:col, roughness:0.5 });
-  var body = new T.Mesh(new T.SphereGeometry(0.30, 16, 12), mat);
-  body.scale.set(1.7, 1.25, 0.75); g.add(body);
-  var tail = new T.Mesh(new T.ConeGeometry(0.26, 0.34, 4), mat);
-  tail.rotation.z = Math.PI/2; tail.position.x = -0.62; tail.scale.set(1, 1, 0.32); g.add(tail);
-  var fin = new T.Mesh(new T.ConeGeometry(0.14, 0.28, 4), mat);
-  fin.position.set(0, 0.26, 0); fin.scale.set(1, 1, 0.3); g.add(fin);
+  var body = new T.Mesh(new T.SphereGeometry(0.24, 16, 12), mat);
+  body.scale.set(1.95, 0.95, 0.55); g.add(body);
+  var tail = new T.Mesh(new T.ConeGeometry(0.22, 0.30, 4), mat);
+  tail.rotation.z = Math.PI/2; tail.position.x = -0.56; tail.scale.set(1, 1, 0.3); g.add(tail);
+  var fin = new T.Mesh(new T.ConeGeometry(0.12, 0.24, 4), mat);
+  fin.position.set(0, 0.20, 0); fin.scale.set(1, 1, 0.28); g.add(fin);
   var eyeW = new T.Mesh(new T.SphereGeometry(0.07, 10, 8), new T.MeshStandardMaterial({ color:0xffffff }));
-  eyeW.position.set(0.40, 0.08, 0.13); g.add(eyeW);
+  eyeW.position.set(0.36, 0.06, 0.10); g.add(eyeW);
   var eye = new T.Mesh(new T.SphereGeometry(0.04, 8, 8), new T.MeshStandardMaterial({ color:0x14100c }));
-  eye.position.set(0.44, 0.08, 0.14); g.add(eye);
+  eye.position.set(0.40, 0.06, 0.11); g.add(eye);
   g.scale.setScalar(size);
   return { g:g, tail:tail };
 }
@@ -217,7 +223,7 @@ function spawnFish(x, z, size, kind){
   var o = kind === 'junk' ? makeJunk() : makeFish(size);
   o.x = x; o.z = z; o.kind = kind === 'junk' ? 'junk' : 'fish';
   o.size = size;
-  o.pts = size >= 1.15 ? 4 : size >= 0.8 ? 2 : 1;
+  o.pts = size >= 0.95 ? 4 : size >= 0.7 ? 2 : 1;
   o.speed = -(1.0 + S.level*0.20) * (1.2 - size*0.15);
   o.g.position.set(x, FISH_Y, z);
   o.g.rotation.y = Math.PI;
@@ -274,7 +280,7 @@ function strike(){
   var best = null, bestD = 99;
   for (var i=0;i<S.fish.length;i++){
     var f = S.fish[i];
-    if (Math.abs(f.x) > 0.75) continue;
+    if (Math.abs(f.x - HOOK_X) > 0.75) continue;
     var dz = Math.abs(f.z - S.hookZ);
     if (dz < 0.55 && dz < bestD){ bestD = dz; best = f; }
   }
@@ -301,14 +307,14 @@ function step(dt){
   S.hookZ += S.hookDir * S.hookSpeed * dt;
   if (S.hookZ > Z_MAX){ S.hookZ = Z_MAX; S.hookDir = -1; }
   if (S.hookZ < Z_MIN){ S.hookZ = Z_MIN; S.hookDir = 1; }
-  hook.position.set(0, 0.10 + Math.sin(S.t*4)*0.03, S.hookZ);
+  hook.position.set(HOOK_X, 0.10 + Math.sin(S.t*4)*0.03, S.hookZ);
 
   var pts = lineGeo.attributes.position;
   if (rodTip){
     rodTip.getWorldPosition(tmpV);
     pts.setXYZ(0, tmpV.x, tmpV.y, tmpV.z);
   }
-  pts.setXYZ(1, 0, 0.22, S.hookZ);
+  pts.setXYZ(1, HOOK_X, 0.22, S.hookZ);
   pts.needsUpdate = true;
 
   for (var i=S.fish.length-1; i>=0; i--){
@@ -325,7 +331,7 @@ function step(dt){
     S.spawnT = Math.max(0.6, 1.4 - S.level*0.12);
     var r = Math.random();
     var kind = r < 0.18 ? 'junk' : 'fish';
-    var size = kind === 'junk' ? 1 : (Math.random() < 0.18 ? 1.2 : Math.random() < 0.5 ? 0.85 : 0.6);
+    var size = kind === 'junk' ? 0.85 : (Math.random() < 0.18 ? 1.0 : Math.random() < 0.5 ? 0.75 : 0.55);
     var z = Z_MIN + 0.2 + Math.random()*(Z_MAX - Z_MIN - 0.4);
     spawnFish(3.2, z, size, kind);
   }
