@@ -332,13 +332,15 @@ function stopTimer() {
 
 /* ---------- नाम-रोल लिस्ट में है या नहीं ---------- */
 function norm(s) { return String(s || "").replace(/\s+/g, " ").trim().toLowerCase(); }
+function rollNorm(s) { return String(s || "").replace(/\s+/g, "").replace(/^0+/, ""); }
 function inList(name, roll) {
-  var n = norm(name), r = norm(roll);
+  var n = norm(name), r = rollNorm(roll);
   for (var i = 0; i < STUDENTS.length; i++) {
-    if (norm(STUDENTS[i].name) === n && norm(STUDENTS[i].roll) === r) return true;
+    if (norm(STUDENTS[i].name) === n && rollNorm(STUDENTS[i].roll) === r) return true;
   }
   return false;
 }
+function hasHindi(s) { return /[\u0900-\u097F]/.test(String(s || "")); }
 
 /* ---------- स्क्रीन 1 ---------- */
 $("startBtn").addEventListener("click", function () {
@@ -348,6 +350,11 @@ $("startBtn").addEventListener("click", function () {
   if (!r) { $("startErr").textContent = "Write your roll number too."; $("roll").focus(); return; }
   var c = $("code").value.replace(/\D/g, "");
   if (!c) { $("startErr").textContent = "Enter the test code too (4 digits, given in the code video)."; $("code").focus(); return; }
+  if (hasHindi(n) || hasHindi(r)) {
+    $("startErr").textContent = "Write the name and roll number in English (A-Z, 0-9), not in Hindi.";
+    $("name").focus();
+    return;
+  }
   if (!inList(n, r)) {
     $("startErr").textContent = "This name-roll is not in the list — first comment on the video and get your name written.";
     $("name").focus();
