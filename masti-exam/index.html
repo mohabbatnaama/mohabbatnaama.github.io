@@ -91,8 +91,6 @@
   <input id="name" type="text" autocomplete="off" autocapitalize="words" placeholder="e.g. Chintu" maxlength="40">
   <label for="roll">Roll number</label>
   <input id="roll" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1" maxlength="10">
-  <label for="code">Test code</label>
-  <input id="code" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 4271" maxlength="6">
   <p class="hint" id="countHint">10 सवाल। हर सवाल के 4 जवाब में से एक सही है।</p>
   <div class="dates" id="datesBox"></div>
   <p class="err" id="startErr"></p>
@@ -183,7 +181,6 @@ var TESTS = {
  title: "हफ़्ते का टेस्ट",
  short: "हफ़्ते का",
  rule: "हर रविवार",
- code: "4271",
  promote: false,
  questions: [
  { q: "2 + 2 कितने होते हैं?", o: ["3", "4", "5", "22"], a: 1 },
@@ -198,7 +195,7 @@ var TESTS = {
  { q: "5 - 3 कितने बचते हैं?", o: ["1", "2", "3", "8"], a: 1 }
  ]
  },
- monthly: { title: "महीने का टेस्ट", short: "महीने का", rule: "हर महीने के आख़िरी रविवार", code: "5836", promote: false, questions: [
+ monthly: { title: "महीने का टेस्ट", short: "महीने का", rule: "हर महीने के आख़िरी रविवार", promote: false, questions: [
       { q: "3 + 4 कितने होते हैं?", o: ["6", "7", "8", "34"], a: 1 },
       { q: "'म' से शुरू होने वाला जानवर कौन सा है?", o: ["मछली", "शेर", "कुत्ता", "बंदर"], a: 0 },
       { q: "इंद्रधनुष में कितने रंग होते हैं?", o: ["3", "5", "7", "10"], a: 2 },
@@ -210,7 +207,7 @@ var TESTS = {
       { q: "सबसे बड़ा जानवर कौन सा है?", o: ["हाथी", "बिल्ली", "चूहा", "कबूतर"], a: 0 },
       { q: "एक दिन में कितने घंटे होते हैं?", o: ["12", "20", "24", "30"], a: 2 }
     ] },
- q3: { title: "तीन महीने का टेस्ट", short: "तीन महीने का", rule: "मार्च, जून, सितंबर, दिसंबर के आख़िरी रविवार", code: "7419", promote: false, questions: [
+ q3: { title: "तीन महीने का टेस्ट", short: "तीन महीने का", rule: "मार्च, जून, सितंबर, दिसंबर के आख़िरी रविवार", promote: false, questions: [
       { q: "5 + 5 कितने होते हैं?", o: ["8", "9", "10", "55"], a: 2 },
       { q: "'घ' से शुरू होने वाला जानवर कौन सा है?", o: ["घोड़ा", "गाय", "बकरी", "भेड़"], a: 0 },
       { q: "आम किस मौसम में ज़्यादा आता है?", o: ["गर्मी", "सर्दी", "बरसात", "कभी नहीं"], a: 0 },
@@ -222,7 +219,7 @@ var TESTS = {
       { q: "स्कूल में हम क्या करते हैं?", o: ["पढ़ते हैं", "सोते हैं", "नहाते हैं", "दौड़ते हैं"], a: 0 },
       { q: "100 में कितने दहाई होते हैं?", o: ["5", "10", "20", "100"], a: 1 }
     ] },
- q6: { title: "छह महीने का टेस्ट", short: "छह महीने का", rule: "मार्च और सितंबर के आख़िरी रविवार", code: "2604", promote: false, questions: [
+ q6: { title: "छह महीने का टेस्ट", short: "छह महीने का", rule: "मार्च और सितंबर के आख़िरी रविवार", promote: false, questions: [
       { q: "6 + 7 कितने होते हैं?", o: ["11", "12", "13", "67"], a: 2 },
       { q: "एक हाथ में कितनी उँगलियाँ होती हैं?", o: ["3", "4", "5", "6"], a: 2 },
       { q: "'स' से शुरू होने वाला फल कौन सा है?", o: ["सेब", "केला", "आम", "अंगूर"], a: 0 },
@@ -234,7 +231,7 @@ var TESTS = {
       { q: "एक घंटे में कितने मिनट होते हैं?", o: ["30", "45", "60", "100"], a: 2 },
       { q: "बर्फ किससे बनती है?", o: ["पानी", "रोटी", "मिट्टी", "हवा"], a: 0 }
     ] },
- q9: { title: "नौ महीने का टेस्ट", short: "नौ महीने का", rule: "मार्च और दिसंबर के आख़िरी रविवार", code: "9153", promote: false, questions: [
+ q9: { title: "नौ महीने का टेस्ट", short: "नौ महीने का", rule: "मार्च और दिसंबर के आख़िरी रविवार", promote: false, questions: [
       { q: "12 + 8 कितने होते हैं?", o: ["18", "19", "20", "128"], a: 2 },
       { q: "'न' से शुरू होने वाला फल कौन सा है?", o: ["नारियल", "सेब", "आम", "अंगूर"], a: 0 },
       { q: "हमारे झंडे तिरंगे में कितने रंग होते हैं?", o: ["2", "3", "4", "5"], a: 1 },
@@ -246,7 +243,7 @@ var TESTS = {
       { q: "50 + 25 कितने होते हैं?", o: ["65", "70", "75", "5025"], a: 2 },
       { q: "मछली कहाँ रहती है?", o: ["पानी में", "पेड़ पर", "ज़मीन पर", "आसमान में"], a: 0 }
     ] },
- annual: { title: "साल का टेस्ट", short: "साल का", rule: "मार्च के आख़िरी रविवार — प्रमोशन इसी में", code: "3087", promote: true, questions: [
+ annual: { title: "साल का टेस्ट", short: "साल का", rule: "मार्च के आख़िरी रविवार — प्रमोशन इसी में", promote: true, questions: [
       { q: "25 + 17 कितने होते हैं?", o: ["32", "40", "42", "2517"], a: 2 },
       { q: "'ख' से शुरू होने वाली सब्ज़ी कौन सी है?", o: ["खीरा", "टमाटर", "आलू", "भिंडी"], a: 0 },
       { q: "एक साल में कितने दिन होते हैं?", o: ["300", "350", "365", "500"], a: 2 },
@@ -416,16 +413,9 @@ $("startBtn").addEventListener("click", function () {
  var r = $("roll").value.trim();
  if (!n) { $("startErr").textContent = "First write your name."; $("name").focus(); return; }
  if (!r) { $("startErr").textContent = "Write your roll number too."; $("roll").focus(); return; }
- var c = $("code").value.replace(/\D/g, "");
- if (!c) { $("startErr").textContent = "Enter the test code too (4 digits, given in the code video)."; $("code").focus(); return; }
  if (!inList(n, r)) {
  $("startErr").textContent = "This name-roll is not in the list — first comment on the video and get your name written.";
  $("name").focus();
- return;
- }
- if (c !== String(test.code)) {
- $("startErr").textContent = "Wrong test code — enter the code given in the code video.";
- $("code").focus();
  return;
  }
  $("startErr").textContent = "";
@@ -603,7 +593,6 @@ function sendScore(correct, pct, promoted) {
  var data = {
  test: instanceId,
  testName: test.title,
- code: test.code,
  name: student.name,
  roll: student.roll,
  correct: correct,
