@@ -86,17 +86,17 @@
   <!-- ============ स्क्रीन 1: नाम + रोल नंबर ============ -->
   <section id="screen-start">
     <div class="card">
-      <h2>नाम लिखो, फिर पेपर खुलेगा 🎒</h2>
-      <label for="name">बच्चे का नाम</label>
-      <input id="name" type="text" autocomplete="off" autocapitalize="words" placeholder="जैसे: चिंटू" maxlength="40">
-      <label for="roll">रोल नंबर</label>
-      <input id="roll" type="text" inputmode="numeric" autocomplete="off" placeholder="जैसे: 1" maxlength="10">
-      <label for="code">टेस्ट कोड</label>
-      <input id="code" type="text" inputmode="numeric" autocomplete="off" placeholder="जैसे: 4271" maxlength="6">
+      <h2>Write your name to open the paper 🎒</h2>
+      <label for="name">Student name</label>
+      <input id="name" type="text" autocomplete="off" autocapitalize="words" placeholder="e.g. Chintu" maxlength="40">
+      <label for="roll">Roll number</label>
+      <input id="roll" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1" maxlength="10">
+      <label for="code">Test code</label>
+      <input id="code" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 4271" maxlength="6">
       <p class="hint" id="countHint">10 सवाल। हर सवाल के 4 जवाब में से एक सही है।</p>
       <div class="dates" id="datesBox"></div>
       <p class="err" id="startErr"></p>
-      <button class="btn green" id="startBtn" style="margin-top:14px">पेपर खोलो ✏️</button>
+      <button class="btn green" id="startBtn" style="margin-top:14px">Open paper ✏️</button>
       <ul class="testlist" id="testList"></ul>
     </div>
   </section>
@@ -153,11 +153,11 @@
    जो बच्चा इस लिस्ट में नहीं है, उसका पेपर नहीं खुलेगा।
    ================================================================ */
 var STUDENTS = [
-  { name: "चिंटू",   roll: "1" },
-  { name: "मिंटू",   roll: "2" },
-  { name: "गोलू",    roll: "3" },
-  { name: "पिंकी",   roll: "4" },
-  { name: "बबलू",    roll: "5" }
+  { name: "Chintu", roll: "1" },
+  { name: "Mintu",  roll: "2" },
+  { name: "Golu",   roll: "3" },
+  { name: "Pinki",  roll: "4" },
+  { name: "Bublu",  roll: "5" }
 ];
 
 /* ================================================================
@@ -344,17 +344,17 @@ function inList(name, roll) {
 $("startBtn").addEventListener("click", function () {
   var n = $("name").value.trim().replace(/\s+/g, " ");
   var r = $("roll").value.trim();
-  if (!n) { $("startErr").textContent = "पहले अपना नाम लिखो।"; $("name").focus(); return; }
-  if (!r) { $("startErr").textContent = "रोल नंबर भी लिखो।"; $("roll").focus(); return; }
+  if (!n) { $("startErr").textContent = "First write your name."; $("name").focus(); return; }
+  if (!r) { $("startErr").textContent = "Write your roll number too."; $("roll").focus(); return; }
   var c = $("code").value.replace(/\D/g, "");
-  if (!c) { $("startErr").textContent = "टेस्ट कोड भी डालो (4 अंकों का, कोड वाले वीडियो में दिया गया है)।"; $("code").focus(); return; }
+  if (!c) { $("startErr").textContent = "Enter the test code too (4 digits, given in the code video)."; $("code").focus(); return; }
   if (!inList(n, r)) {
-    $("startErr").textContent = "यह नाम-रोल लिस्ट में नहीं है — पहले वीडियो में कमेंट करके नाम लिखवाओ।";
+    $("startErr").textContent = "This name-roll is not in the list — first comment on the video and get your name written.";
     $("name").focus();
     return;
   }
   if (c !== String(test.code)) {
-    $("startErr").textContent = "टेस्ट कोड ग़लत है — कोड वाले वीडियो में दिया गया कोड डालो।";
+    $("startErr").textContent = "Wrong test code — enter the code given in the code video.";
     $("code").focus();
     return;
   }
