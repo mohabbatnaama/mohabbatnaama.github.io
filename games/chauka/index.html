@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0e2a18">
+<title>चौका 3D · मोहब्बत नामा</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="brand.css">
+<script>window.MN={"game":"चौका 3D","version":"1.0","email":"mohabbatnaamastudio@proton.me","home":"../../index.html"};</script>
+</head>
+<body class="mn-dark">
+<div id="app">
+  <div id="hud">
+    <div class="row">
+      <div id="lives"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <div id="score">0</div>
+      <div id="best">सबसे अच्छा 0</div>
+    </div>
+    <div id="lvl">लेवल 1 · 0/12 रन</div>
+  </div>
+  <canvas id="cv"></canvas>
+
+  <div id="toast"></div>
+  <div id="tap">गेंद सामने आते ही दबाओ</div>
+
+  <div id="menu" class="screen">
+    <h1>चौका 3D</h1>
+    <p class="lead">स्टेडियम में बल्लेबाज़ बनकर खेलो। गेंद तेज़ी से आ रही है — बिल्कुल सामने आते ही दबाओ। सही समय पर छक्का-चौका, थोड़ा चूके तो रन नहीं, और बहुत जल्दी या देर कर दी तो आउट। तीन विकेट हैं, हर लेवल पर गेंद तेज़ होती जाएगी।</p>
+    <div class="stats"><div><b id="m-best">0</b><span>सबसे ज़्यादा रन</span></div><div><b id="m-lvl">1</b><span>सबसे ऊँचा लेवल</span></div></div>
+    <button id="btn-play" class="big">बल्ला उठाओ</button>
+    <div class="hint">तीन विकेट। लेवल 1 में 12 रन चाहिए, आगे हर लेवल पर 6 रन ज़्यादा।</div>
+  </div>
+
+  <div id="over" class="screen hide">
+    <h1 id="ov-title">खेल खत्म</h1>
+    <p id="ov-text" class="lead"></p>
+    <button id="btn-retry" class="big">फिर खेलो</button>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+<script src="brand.js"></script>
+</body>
+</html>
