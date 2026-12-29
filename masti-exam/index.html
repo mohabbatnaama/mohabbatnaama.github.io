@@ -6,70 +6,70 @@
 <meta name="theme-color" content="#1b5e20">
 <title>मस्ती पब्लिक स्कूल — एग्जाम</title>
 <style>
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
-  body{
-    font-family:"Noto Sans Devanagari","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:#fff8e1;
-    background-image:radial-gradient(circle at 10% 0%,#fff3c4 0%,transparent 45%),radial-gradient(circle at 95% 8%,#d7f0ff 0%,transparent 40%);
-    color:#212121;font-size:18px;line-height:1.45;min-height:100vh;padding-bottom:28px;
-  }
-  .wrap{max-width:520px;margin:0 auto;padding:0 14px}
-  .board{background:#1b5e20;color:#fff;border-radius:0 0 22px 22px;padding:16px 14px 18px;text-align:center;box-shadow:0 4px 0 #124216,0 8px 18px rgba(0,0,0,.14);border-bottom:6px solid #f9a825}
-  .board .bell{font-size:26px;line-height:1}
-  .board h1{margin:4px 0 2px;font-size:26px;letter-spacing:.3px;color:#ffe082;text-shadow:0 1px 0 rgba(0,0,0,.35)}
-  .board .sub{margin:0;font-size:15px;color:#e8f5e9;opacity:.95}
-  .board .teacher{display:inline-block;margin-top:8px;background:#fffde7;color:#4e342e;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
-  .card{background:#fff;border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 3px 0 rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.07);border:2px solid #ffe082}
-  h2{font-size:20px;margin:0 0 12px}
-  label{display:block;font-weight:700;font-size:16px;margin:14px 0 6px}
-  input[type=text]{width:100%;padding:14px;font-size:19px;border-radius:14px;border:2px solid #bdbdbd;background:#fafafa;font-family:inherit}
-  input[type=text]:focus{outline:none;border-color:#1b5e20;background:#fff;box-shadow:0 0 0 3px #c8e6c9}
-  .hint{font-size:14px;color:#616161;margin:6px 0 0}
-  .dates{background:#e8f5e9;border-radius:12px;padding:10px 12px;font-size:14px;color:#1b5e20;margin:12px 0 0;font-weight:600}
-  .err{color:#c62828;font-size:15px;font-weight:700;margin:10px 0 0}
-  .err:empty{display:none}
-  .btn{display:block;width:100%;border:none;border-radius:16px;padding:16px;font-size:21px;font-weight:800;font-family:inherit;background:#f9a825;color:#3e2723;cursor:pointer;box-shadow:0 4px 0 #c17900;transition:transform .06s,box-shadow .06s;text-align:center;text-decoration:none}
-  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c17900}
-  .btn.green{background:#2e7d32;color:#fff;box-shadow:0 4px 0 #1b5e20}
-  .btn.green:active{box-shadow:0 1px 0 #1b5e20}
-  .bar{position:sticky;top:0;z-index:20;background:#1b5e20;color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:16px;border-radius:0 0 14px 14px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-  .bar .who{font-size:14px;font-weight:600;opacity:.92;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .timer{background:#fffde7;color:#1b5e20;border-radius:999px;padding:5px 12px;font-variant-numeric:tabular-nums}
-  .progress{height:9px;background:#e0e0e0;border-radius:999px;margin:12px 0 0;overflow:hidden}
-  .progress > i{display:block;height:100%;width:0;background:#43a047;border-radius:999px;transition:width .2s}
-  .q{background:#fff;border-radius:18px;padding:16px;margin-top:14px;border:2px solid #e0e0e0;box-shadow:0 3px 0 rgba(0,0,0,.05);scroll-margin-top:70px}
-  .q.done{border-color:#a5d6a7}
-  .q .qn{font-size:13px;font-weight:800;color:#2e7d32;letter-spacing:.5px}
-  .q .qt{font-size:19px;font-weight:700;margin:4px 0 12px}
-  .opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fafafa;border:2px solid #cfd8dc;border-radius:14px;padding:13px 12px;margin-top:9px;font-size:18px;font-family:inherit;color:#212121;cursor:pointer}
-  .opt .k{flex:0 0 34px;height:34px;border-radius:50%;background:#eceff1;color:#455a64;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
-  .opt.sel{background:#e8f5e9;border-color:#2e7d32;font-weight:700}
-  .opt.sel .k{background:#2e7d32;color:#fff}
-  .opt:active{background:#f1f8e9}
-  .result-hero{border-radius:22px;padding:22px 16px;text-align:center;margin-top:16px;border:3px dashed #fff}
-  .pass{background:linear-gradient(160deg,#43a047,#2e7d32);color:#fff;box-shadow:0 6px 18px rgba(46,125,50,.35)}
-  .plain{background:linear-gradient(160deg,#42a5f5,#1e88e5);color:#fff;box-shadow:0 6px 18px rgba(30,136,229,.3)}
-  .fail{background:linear-gradient(160deg,#ffe082,#ffcc80);color:#4e342e;box-shadow:0 6px 18px rgba(255,193,7,.35)}
-  .result-hero .big{font-size:52px;font-weight:900;line-height:1.05;letter-spacing:-1px}
-  .result-hero .line{font-size:22px;font-weight:900;margin-top:6px}
-  .result-hero .sm{font-size:15px;margin-top:8px;opacity:.95}
-  .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-  .chip{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}
-  .fail .chip{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.08)}
-  .rev{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #eee;font-size:16px}
-  .rev:last-child{border-bottom:none}
-  .rev .mark{flex:0 0 26px;font-size:20px;line-height:1.3}
-  .rev .rt{font-weight:700}
-  .rev .ra{font-size:15px;color:#616161;margin-top:2px}
-  .rev .ra b{color:#2e7d32}
-  .rev .ra s{color:#c62828}
-  .foot{text-align:center;font-size:13px;color:#795548;margin-top:18px}
-  .testlist{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
-  .testlist li{margin:6px 0}
-  .testlist a{color:#1b5e20;font-weight:700;text-decoration:none;border-bottom:2px dotted #a5d6a7}
-  .big-emoji{font-size:44px;line-height:1;text-align:center;margin-bottom:6px}
-  .hidden{display:none !important}
+ *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+ html,body{margin:0;padding:0}
+ body{
+ font-family:"Noto Sans Devanagari","Noto Sans","Nirmala UI","Mangal",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ background:#fff8e1;
+ background-image:radial-gradient(circle at 10% 0%,#fff3c4 0%,transparent 45%),radial-gradient(circle at 95% 8%,#d7f0ff 0%,transparent 40%);
+ color:#212121;font-size:18px;line-height:1.45;min-height:100vh;padding-bottom:28px;
+ }
+ .wrap{max-width:520px;margin:0 auto;padding:0 14px}
+ .board{background:#1b5e20;color:#fff;border-radius:0 0 22px 22px;padding:16px 14px 18px;text-align:center;box-shadow:0 4px 0 #124216,0 8px 18px rgba(0,0,0,.14);border-bottom:6px solid #f9a825}
+ .board .bell{font-size:26px;line-height:1}
+ .board h1{margin:4px 0 2px;font-size:26px;letter-spacing:.3px;color:#ffe082;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+ .board .sub{margin:0;font-size:15px;color:#e8f5e9;opacity:.95}
+ .board .teacher{display:inline-block;margin-top:8px;background:#fffde7;color:#4e342e;border-radius:999px;padding:4px 14px;font-size:14px;font-weight:700}
+ .card{background:#fff;border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 3px 0 rgba(0,0,0,.06),0 6px 16px rgba(0,0,0,.07);border:2px solid #ffe082}
+ h2{font-size:20px;margin:0 0 12px}
+ label{display:block;font-weight:700;font-size:16px;margin:14px 0 6px}
+ input[type=text]{width:100%;padding:14px;font-size:19px;border-radius:14px;border:2px solid #bdbdbd;background:#fafafa;font-family:inherit}
+ input[type=text]:focus{outline:none;border-color:#1b5e20;background:#fff;box-shadow:0 0 0 3px #c8e6c9}
+ .hint{font-size:14px;color:#616161;margin:6px 0 0}
+ .dates{background:#e8f5e9;border-radius:12px;padding:10px 12px;font-size:14px;color:#1b5e20;margin:12px 0 0;font-weight:600}
+ .err{color:#c62828;font-size:15px;font-weight:700;margin:10px 0 0}
+ .err:empty{display:none}
+ .btn{display:block;width:100%;border:none;border-radius:16px;padding:16px;font-size:21px;font-weight:800;font-family:inherit;background:#f9a825;color:#3e2723;cursor:pointer;box-shadow:0 4px 0 #c17900;transition:transform .06s,box-shadow .06s;text-align:center;text-decoration:none}
+ .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #c17900}
+ .btn.green{background:#2e7d32;color:#fff;box-shadow:0 4px 0 #1b5e20}
+ .btn.green:active{box-shadow:0 1px 0 #1b5e20}
+ .bar{position:sticky;top:0;z-index:20;background:#1b5e20;color:#fff;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:16px;border-radius:0 0 14px 14px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+ .bar .who{font-size:14px;font-weight:600;opacity:.92;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .timer{background:#fffde7;color:#1b5e20;border-radius:999px;padding:5px 12px;font-variant-numeric:tabular-nums}
+ .progress{height:9px;background:#e0e0e0;border-radius:999px;margin:12px 0 0;overflow:hidden}
+ .progress > i{display:block;height:100%;width:0;background:#43a047;border-radius:999px;transition:width .2s}
+ .q{background:#fff;border-radius:18px;padding:16px;margin-top:14px;border:2px solid #e0e0e0;box-shadow:0 3px 0 rgba(0,0,0,.05);scroll-margin-top:70px}
+ .q.done{border-color:#a5d6a7}
+ .q .qn{font-size:13px;font-weight:800;color:#2e7d32;letter-spacing:.5px}
+ .q .qt{font-size:19px;font-weight:700;margin:4px 0 12px}
+ .opt{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fafafa;border:2px solid #cfd8dc;border-radius:14px;padding:13px 12px;margin-top:9px;font-size:18px;font-family:inherit;color:#212121;cursor:pointer}
+ .opt .k{flex:0 0 34px;height:34px;border-radius:50%;background:#eceff1;color:#455a64;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
+ .opt.sel{background:#e8f5e9;border-color:#2e7d32;font-weight:700}
+ .opt.sel .k{background:#2e7d32;color:#fff}
+ .opt:active{background:#f1f8e9}
+ .result-hero{border-radius:22px;padding:22px 16px;text-align:center;margin-top:16px;border:3px dashed #fff}
+ .pass{background:linear-gradient(160deg,#43a047,#2e7d32);color:#fff;box-shadow:0 6px 18px rgba(46,125,50,.35)}
+ .plain{background:linear-gradient(160deg,#42a5f5,#1e88e5);color:#fff;box-shadow:0 6px 18px rgba(30,136,229,.3)}
+ .fail{background:linear-gradient(160deg,#ffe082,#ffcc80);color:#4e342e;box-shadow:0 6px 18px rgba(255,193,7,.35)}
+ .result-hero .big{font-size:52px;font-weight:900;line-height:1.05;letter-spacing:-1px}
+ .result-hero .line{font-size:22px;font-weight:900;margin-top:6px}
+ .result-hero .sm{font-size:15px;margin-top:8px;opacity:.95}
+ .chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+ .chip{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:700}
+ .fail .chip{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.08)}
+ .rev{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid #eee;font-size:16px}
+ .rev:last-child{border-bottom:none}
+ .rev .mark{flex:0 0 26px;font-size:20px;line-height:1.3}
+ .rev .rt{font-weight:700}
+ .rev .ra{font-size:15px;color:#616161;margin-top:2px}
+ .rev .ra b{color:#2e7d32}
+ .rev .ra s{color:#c62828}
+ .foot{text-align:center;font-size:13px;color:#795548;margin-top:18px}
+ .testlist{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+ .testlist li{margin:6px 0}
+ .testlist a{color:#1b5e20;font-weight:700;text-decoration:none;border-bottom:2px dotted #a5d6a7}
+ .big-emoji{font-size:44px;line-height:1;text-align:center;margin-bottom:6px}
+ .hidden{display:none !important}
 </style>
 </head>
 <body>
@@ -85,115 +85,115 @@
 
   <!-- ============ स्क्रीन 1: नाम + रोल नंबर ============ -->
   <section id="screen-start">
-    <div class="card">
-      <h2>Write your name to open the paper</h2>
-      <label for="name">Student name</label>
-      <input id="name" type="text" autocomplete="off" autocapitalize="words" placeholder="e.g. Chintu" maxlength="40">
-      <label for="roll">Roll number</label>
-      <input id="roll" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1" maxlength="10">
-      <label for="code">Test code</label>
-      <input id="code" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 4271" maxlength="6">
-      <p class="hint" id="countHint">10 सवाल। हर सवाल के 4 जवाब में से एक सही है।</p>
-      <div class="dates" id="datesBox"></div>
-      <p class="err" id="startErr"></p>
-      <button class="btn green" id="startBtn" style="margin-top:14px">Open paper</button>
-      <ul class="testlist" id="testList"></ul>
-    </div>
+  <div class="card">
+  <h2>Write your name to open the paper</h2>
+  <label for="name">Student name</label>
+  <input id="name" type="text" autocomplete="off" autocapitalize="words" placeholder="e.g. Chintu" maxlength="40">
+  <label for="roll">Roll number</label>
+  <input id="roll" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 1" maxlength="10">
+  <label for="code">Test code</label>
+  <input id="code" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 4271" maxlength="6">
+  <p class="hint" id="countHint">10 सवाल। हर सवाल के 4 जवाब में से एक सही है।</p>
+  <div class="dates" id="datesBox"></div>
+  <p class="err" id="startErr"></p>
+  <button class="btn green" id="startBtn" style="margin-top:14px">Open paper</button>
+  <ul class="testlist" id="testList"></ul>
+  </div>
   </section>
 
   <!-- ============ स्क्रीन: टेस्ट बंद / खुला नहीं / तैयार नहीं ============ -->
   <section id="screen-block" class="hidden">
-    <div class="card">
-      <div class="big-emoji" id="blockEmoji"></div>
-      <h2 id="blockTitle">यह टेस्ट बंद हो गया है</h2>
-      <p id="blockText"></p>
-      <a class="btn green" id="blockBtn" href="?test=weekly">अभी चालू टेस्ट खोलो</a>
-    </div>
+  <div class="card">
+  <div class="big-emoji" id="blockEmoji"></div>
+  <h2 id="blockTitle">यह टेस्ट बंद हो गया है</h2>
+  <p id="blockText"></p>
+  <a class="btn green" id="blockBtn" href="?test=weekly">अभी चालू टेस्ट खोलो</a>
+  </div>
   </section>
 
   <!-- ============ स्क्रीन 2: सवाल ============ -->
   <section id="screen-exam" class="hidden">
-    <div class="bar">
-      <span class="who" id="whoBar">—</span>
-      <span class="timer" id="timer">00:00</span>
-    </div>
-    <div class="progress"><i id="progBar"></i></div>
-    <div id="qList"></div>
-    <p class="err" id="examErr"></p>
-    <button class="btn green" id="submitBtn" style="margin-top:16px">जाँच करो</button>
-    <p class="foot">सारे सवाल का जवाब देने के बाद जाँच करो।</p>
+  <div class="bar">
+  <span class="who" id="whoBar">—</span>
+  <span class="timer" id="timer">00:00</span>
+  </div>
+  <div class="progress"><i id="progBar"></i></div>
+  <div id="qList"></div>
+  <p class="err" id="examErr"></p>
+  <button class="btn green" id="submitBtn" style="margin-top:16px">जाँच करो</button>
+  <p class="foot">सारे सवाल का जवाब देने के बाद जाँच करो।</p>
   </section>
 
   <!-- ============ स्क्रीन 3: नतीजा ============ -->
   <section id="screen-result" class="hidden">
-    <div class="result-hero" id="hero">
-      <div class="big" id="pct">0%</div>
-      <div class="line" id="resultLine"></div>
-      <div class="sm" id="resultSub"></div>
-      <div class="chips">
-        <span class="chip" id="chipScore"></span>
-        <span class="chip" id="chipTime"></span>
-      </div>
-    </div>
-    <div class="card">
-      <h2>कौन सा जवाब सही था?</h2>
-      <div id="review"></div>
-    </div>
-    <button class="btn" id="againBtn">बाहर जाओ</button>
-    <p class="foot">मस्ती पब्लिक स्कूल · मास्टर छबीलाल</p>
+  <div class="result-hero" id="hero">
+  <div class="big" id="pct">0%</div>
+  <div class="line" id="resultLine"></div>
+  <div class="sm" id="resultSub"></div>
+  <div class="chips">
+  <span class="chip" id="chipScore"></span>
+  <span class="chip" id="chipTime"></span>
+  </div>
+  </div>
+  <div class="card">
+  <h2>कौन सा जवाब सही था?</h2>
+  <div id="review"></div>
+  </div>
+  <button class="btn" id="againBtn">बाहर जाओ</button>
+  <p class="foot">मस्ती पब्लिक स्कूल · मास्टर छबीलाल</p>
   </section>
 
 </div>
 
 <script>
 /* ================================================================
-   1) स्टूडेंट लिस्ट — यहाँ नाम और रोल नंबर भरो / बदलो
-   ----------------------------------------------------------------
-   हर पंक्ति: { name: "नाम", roll: "रोल नंबर" },
-   जो बच्चा इस लिस्ट में नहीं है, उसका पेपर नहीं खुलेगा।
-   ================================================================ */
+ 1) स्टूडेंट लिस्ट — यहाँ नाम और रोल नंबर भरो / बदलो
+ ----------------------------------------------------------------
+ हर पंक्ति: { name: "नाम", roll: "रोल नंबर" },
+ जो बच्चा इस लिस्ट में नहीं है, उसका पेपर नहीं खुलेगा।
+ ================================================================ */
 var STUDENTS = [
-  { name: "Chintu", alt: "चिंटू", roll: "1" },
-  { name: "Mintu",  alt: "मिंटू", roll: "2" },
-  { name: "Golu",   alt: "गोलू",  roll: "3" },
-  { name: "Pinki",  alt: "पिंकी", roll: "4" },
-  { name: "Bublu",  alt: "बबलू",  roll: "5" }
+ { name: "Chintu", alt: "चिंटू", roll: "1" },
+ { name: "Mintu", alt: "मिंटू", roll: "2" },
+ { name: "Golu", alt: "गोलू", roll: "3" },
+ { name: "Pinki", alt: "पिंकी", roll: "4" },
+ { name: "Bublu", alt: "बबलू", roll: "5" }
 ];
 
 /* ================================================================
-   2) टेस्ट और सवाल — यहाँ से सवाल बदलो / भरो
-   ----------------------------------------------------------------
-   हर सवाल ऐसा:
-       { q: "सवाल", o: ["जवाब1","जवाब2","जवाब3","जवाब4"], a: 0 }
-   o = चार जवाब, a = सही जवाब का नंबर (0,1,2,3)।
-   खाली सूची [] = वह टेस्ट अभी तैयार नहीं (पेज खुद बता देगा)।
-   हर टेस्ट का अपना लिंक: ?test=weekly-2026-12-27
-   ================================================================ */
+ 2) टेस्ट और सवाल — यहाँ से सवाल बदलो / भरो
+ ----------------------------------------------------------------
+ हर सवाल ऐसा:
+ { q: "सवाल", o: ["जवाब1","जवाब2","जवाब3","जवाब4"], a: 0 }
+ o = चार जवाब, a = सही जवाब का नंबर (0,1,2,3)।
+ खाली सूची [] = वह टेस्ट अभी तैयार नहीं (पेज खुद बता देगा)।
+ हर टेस्ट का अपना लिंक: ?test=weekly-2026-12-27
+ ================================================================ */
 var TESTS = {
-  weekly: {
-    title: "हफ़्ते का टेस्ट",
-    short: "हफ़्ते का",
-    rule: "हर रविवार",
-    code: "4271",
-    promote: false,
-    questions: [
-      { q: "2 + 2 कितने होते हैं?",                  o: ["3", "4", "5", "22"],                         a: 1 },
-      { q: "'आ' से शुरू होने वाला फल कौन सा है?",     o: ["आम", "केला", "सेब", "अंगूर"],                 a: 0 },
-      { q: "एक हफ़्ते में कितने दिन होते हैं?",        o: ["5", "6", "7", "8"],                          a: 2 },
-      { q: "गाय हमें क्या देती है?",                  o: ["दूध", "चॉकलेट", "समोसा", "पेंसिल"],            a: 0 },
-      { q: "बिल्ली कैसे बोलती है?",                   o: ["म्याऊँ-म्याऊँ", "भौं-भौं", "कूँ-कूँ", "डुक-डुक"],  a: 0 },
-      { q: "'क' से शुरू होने वाला फल कौन सा है?",     o: ["केला", "आम", "सेब", "संतरा"],                 a: 0 },
-      { q: "हमारे देश की राजधानी कौन सी है?",         o: ["मुंबई", "नई दिल्ली", "पटना", "कोलकाता"],       a: 1 },
-      { q: "एक साल में कितने महीने होते हैं?",         o: ["10", "11", "12", "20"],                      a: 2 },
-      { q: "सुबह आसमान में क्या निकलता है?",          o: ["सूरज", "चाँद", "तारा", "टीवी"],               a: 0 },
-      { q: "5 - 3 कितने बचते हैं?",                   o: ["1", "2", "3", "8"],                          a: 1 }
-    ]
-  },
-  monthly: { title: "महीने का टेस्ट",      short: "महीने का",      rule: "हर महीने के आख़िरी रविवार",            code: "", promote: false, questions: [] },
-  q3:      { title: "तीन महीने का टेस्ट",  short: "तीन महीने का",  rule: "मार्च, जून, सितंबर, दिसंबर के आख़िरी रविवार", code: "", promote: false, questions: [] },
-  q6:      { title: "छह महीने का टेस्ट",   short: "छह महीने का",   rule: "मार्च और सितंबर के आख़िरी रविवार",      code: "", promote: false, questions: [] },
-  q9:      { title: "नौ महीने का टेस्ट",   short: "नौ महीने का",   rule: "मार्च और दिसंबर के आख़िरी रविवार",      code: "", promote: false, questions: [] },
-  annual:  { title: "साल का टेस्ट",        short: "साल का",        rule: "मार्च के आख़िरी रविवार — प्रमोशन इसी में", code: "", promote: true,  questions: [] }
+ weekly: {
+ title: "हफ़्ते का टेस्ट",
+ short: "हफ़्ते का",
+ rule: "हर रविवार",
+ code: "4271",
+ promote: false,
+ questions: [
+ { q: "2 + 2 कितने होते हैं?", o: ["3", "4", "5", "22"], a: 1 },
+ { q: "'आ' से शुरू होने वाला फल कौन सा है?", o: ["आम", "केला", "सेब", "अंगूर"], a: 0 },
+ { q: "एक हफ़्ते में कितने दिन होते हैं?", o: ["5", "6", "7", "8"], a: 2 },
+ { q: "गाय हमें क्या देती है?", o: ["दूध", "चॉकलेट", "समोसा", "पेंसिल"], a: 0 },
+ { q: "बिल्ली कैसे बोलती है?", o: ["म्याऊँ-म्याऊँ", "भौं-भौं", "कूँ-कूँ", "डुक-डुक"], a: 0 },
+ { q: "'क' से शुरू होने वाला फल कौन सा है?", o: ["केला", "आम", "सेब", "संतरा"], a: 0 },
+ { q: "हमारे देश की राजधानी कौन सी है?", o: ["मुंबई", "नई दिल्ली", "पटना", "कोलकाता"], a: 1 },
+ { q: "एक साल में कितने महीने होते हैं?", o: ["10", "11", "12", "20"], a: 2 },
+ { q: "सुबह आसमान में क्या निकलता है?", o: ["सूरज", "चाँद", "तारा", "टीवी"], a: 0 },
+ { q: "5 - 3 कितने बचते हैं?", o: ["1", "2", "3", "8"], a: 1 }
+ ]
+ },
+ monthly: { title: "महीने का टेस्ट", short: "महीने का", rule: "हर महीने के आख़िरी रविवार", code: "", promote: false, questions: [] },
+ q3: { title: "तीन महीने का टेस्ट", short: "तीन महीने का", rule: "मार्च, जून, सितंबर, दिसंबर के आख़िरी रविवार", code: "", promote: false, questions: [] },
+ q6: { title: "छह महीने का टेस्ट", short: "छह महीने का", rule: "मार्च और सितंबर के आख़िरी रविवार", code: "", promote: false, questions: [] },
+ q9: { title: "नौ महीने का टेस्ट", short: "नौ महीने का", rule: "मार्च और दिसंबर के आख़िरी रविवार", code: "", promote: false, questions: [] },
+ annual: { title: "साल का टेस्ट", short: "साल का", rule: "मार्च के आख़िरी रविवार — प्रमोशन इसी में", code: "", promote: true, questions: [] }
 };
 
 /* सिर्फ़ साल के टेस्ट में 90% या ऊपर वाला अगली क्लास में प्रमोट। */
@@ -207,7 +207,9 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbzWQUKunIj6-YRzNizaWSk2
 
 var MONTHS = ["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
 var DAYS = ["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
-var KANA = ["क", "ख", "ग", "घ"];
+var KANA = ["A", "B", "C", "D"];
+var CHECK_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var CROSS_SVG = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#c62828" stroke-width="3" stroke-linecap="round"/></svg>';
 
 var testKey = "weekly", instanceId = "", winStart = 0, winEnd = 0;
 var test = null, questions = [];
@@ -220,308 +222,308 @@ function $(id) { return document.getElementById(id); }
 /* ---------- IST के हिसाब से तारीख़ ---------- */
 function istNow() { return Date.now(); }
 function istParts(ms) {
-  var d = new Date(ms + 330 * 60000);
-  return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), w: d.getUTCDay(), h: d.getUTCHours(), mi: d.getUTCMinutes() };
+ var d = new Date(ms + 330 * 60000);
+ return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), w: d.getUTCDay(), h: d.getUTCHours(), mi: d.getUTCMinutes() };
 }
 function midnightIst(dateStr) { return Date.parse(dateStr + "T00:00:00+05:30"); }
 function ymd(p) {
-  var mm = (p.m < 9 ? "0" : "") + (p.m + 1);
-  var dd = (p.d < 10 ? "0" : "") + p.d;
-  return p.y + "-" + mm + "-" + dd;
+ var mm = (p.m < 9 ? "0" : "") + (p.m + 1);
+ var dd = (p.d < 10 ? "0" : "") + p.d;
+ return p.y + "-" + mm + "-" + dd;
 }
 function hindiDate(ms) {
-  var p = istParts(ms);
-  return p.d + " " + MONTHS[p.m] + " " + p.y + " (" + DAYS[p.w] + ")";
+ var p = istParts(ms);
+ return p.d + " " + MONTHS[p.m] + " " + p.y + " (" + DAYS[p.w] + ")";
 }
 function hindiTime(ms) {
-  var p = istParts(ms);
-  var h = p.h, ampm = h < 12 ? "सुबह" : (h < 17 ? "दोपहर" : "शाम");
-  var h12 = h % 12; if (h12 === 0) h12 = 12;
-  var mi = (p.mi < 10 ? "0" : "") + p.mi;
-  return ampm + " " + h12 + ":" + mi;
+ var p = istParts(ms);
+ var h = p.h, ampm = h < 12 ? "सुबह" : (h < 17 ? "दोपहर" : "शाम");
+ var h12 = h % 12; if (h12 === 0) h12 = 12;
+ var mi = (p.mi < 10 ? "0" : "") + p.mi;
+ return ampm + " " + h12 + ":" + mi;
 }
 /* आज वाले हफ़्ते का रविवार */
 function thisSunday() {
-  var p = istParts(Date.now());
-  var back = p.w; // 0 = रविवार
-  return ymd({ y: p.y, m: p.m, d: p.d - back });
+ var p = istParts(Date.now());
+ var back = p.w; // 0 = रविवार
+ return ymd({ y: p.y, m: p.m, d: p.d - back });
 }
 
 /* ---------- लिंक पढ़ो: ?test=weekly-2026-12-27 ---------- */
 function readLink() {
-  var m = /[?&]test=([a-z0-9]+)(?:-(\d{4})-(\d{2})-(\d{2}))?/i.exec(location.search);
-  var k = m ? m[1].toLowerCase() : "weekly";
-  if (!TESTS[k]) k = "weekly";
-  testKey = k;
-  test = TESTS[k];
-  questions = test.questions || [];
+ var m = /[?&]test=([a-z0-9]+)(?:-(\d{4})-(\d{2})-(\d{2}))?/i.exec(location.search);
+ var k = m ? m[1].toLowerCase() : "weekly";
+ if (!TESTS[k]) k = "weekly";
+ testKey = k;
+ test = TESTS[k];
+ questions = test.questions || [];
 
-  var dateStr;
-  if (m && m[2]) {
-    dateStr = m[2] + "-" + m[3] + "-" + m[4];
-  } else {
-    dateStr = thisSunday();
-  }
-  instanceId = testKey + "-" + dateStr;
+ var dateStr;
+ if (m && m[2]) {
+ dateStr = m[2] + "-" + m[3] + "-" + m[4];
+ } else {
+ dateStr = thisSunday();
+ }
+ instanceId = testKey + "-" + dateStr;
 
-  var start = midnightIst(dateStr);
-  var p = istParts(start);
-  var okSunday = (p.w === 0) && !isNaN(start);
-  winStart = start;
-  winEnd = start + WINDOW_DAYS * 86400000 - 1000;
+ var start = midnightIst(dateStr);
+ var p = istParts(start);
+ var okSunday = (p.w === 0) && !isNaN(start);
+ winStart = start;
+ winEnd = start + WINDOW_DAYS * 86400000 - 1000;
 
-  $("testSub").textContent = test.title + (questions.length ? " — " + questions.length + " सवाल" : "");
-  document.title = "मस्ती पब्लिक स्कूल — " + test.title;
+ $("testSub").textContent = test.title + (questions.length ? " — " + questions.length + " सवाल" : "");
+ document.title = "मस्ती पब्लिक स्कूल — " + test.title;
 
-  if (!okSunday) { showBlock("", "यह लिंक सही नहीं है", "टेस्ट का लिंक रविवार की तारीख़ का होना चाहिए। स्कूल से मिला लिंक फिर से खोलो।"); return; }
-  if (!questions.length) { showBlock("", "यह टेस्ट अभी तैयार नहीं है", test.title + " के सवाल अभी भर रहे हैं। अभी हफ़्ते का टेस्ट चालू है।"); return; }
+ if (!okSunday) { showBlock("", "यह लिंक सही नहीं है", "टेस्ट का लिंक रविवार की तारीख़ का होना चाहिए। स्कूल से मिला लिंक फिर से खोलो।"); return; }
+ if (!questions.length) { showBlock("", "यह टेस्ट अभी तैयार नहीं है", test.title + " के सवाल अभी भर रहे हैं। अभी हफ़्ते का टेस्ट चालू है।"); return; }
 
-  var now = istNow();
-  if (now < winStart) {
-    showBlock("", "यह टेस्ट अभी खुला नहीं है", test.title + " खुलेगा " + hindiDate(winStart) + ", " + hindiTime(winStart) + "।");
-    return;
-  }
-  if (now > winEnd) {
-    showBlock("", "यह टेस्ट बंद हो गया है", test.title + " का समय " + hindiDate(winEnd) + ", " + hindiTime(winEnd) + " पर ख़त्म हो गया। अब इस लिंक से पेपर नहीं खुलेगा।");
-    return;
-  }
+ var now = istNow();
+ if (now < winStart) {
+ showBlock("", "यह टेस्ट अभी खुला नहीं है", test.title + " खुलेगा " + hindiDate(winStart) + ", " + hindiTime(winStart) + "।");
+ return;
+ }
+ if (now > winEnd) {
+ showBlock("", "यह टेस्ट बंद हो गया है", test.title + " का समय " + hindiDate(winEnd) + ", " + hindiTime(winEnd) + " पर ख़त्म हो गया। अब इस लिंक से पेपर नहीं खुलेगा।");
+ return;
+ }
 
-  /* खुला है — जानकारी दिखाओ */
-  $("datesBox").textContent = "" + test.title + " · खुला: " + hindiDate(winStart) + ", " + hindiTime(winStart) + " · बंद: " + hindiDate(winEnd) + ", " + hindiTime(winEnd);
-  $("countHint").textContent = questions.length + " सवाल। हर सवाल के 4 जवाब में से एक सही है।";
+ /* खुला है — जानकारी दिखाओ */
+ $("datesBox").textContent = "" + test.title + " · खुला: " + hindiDate(winStart) + ", " + hindiTime(winStart) + " · बंद: " + hindiDate(winEnd) + ", " + hindiTime(winEnd);
+ $("countHint").textContent = questions.length + " सवाल। हर सवाल के 4 जवाब में से एक सही है।";
 
-  var ul = $("testList");
-  ul.innerHTML = "";
-  Object.keys(TESTS).forEach(function (k2) {
-    if (k2 === testKey) return;
-    var li = document.createElement("li");
-    var a = document.createElement("a");
-    a.href = "?test=" + k2 + "-" + thisSunday();
-    a.textContent = TESTS[k2].title + (TESTS[k2].questions.length ? "" : " (जल्दी आएगा)");
-    li.appendChild(a);
-    ul.appendChild(li);
-  });
+ var ul = $("testList");
+ ul.innerHTML = "";
+ Object.keys(TESTS).forEach(function (k2) {
+ if (k2 === testKey) return;
+ var li = document.createElement("li");
+ var a = document.createElement("a");
+ a.href = "?test=" + k2 + "-" + thisSunday();
+ a.textContent = TESTS[k2].title + (TESTS[k2].questions.length ? "" : " (जल्दी आएगा)");
+ li.appendChild(a);
+ ul.appendChild(li);
+ });
 }
 
 function showBlock(emoji, title, text) {
-  $("screen-start").classList.add("hidden");
-  $("screen-exam").classList.add("hidden");
-  $("screen-result").classList.add("hidden");
-  $("screen-block").classList.remove("hidden");
-  $("blockEmoji").textContent = emoji;
-  $("blockTitle").textContent = title;
-  $("blockText").textContent = text;
+ $("screen-start").classList.add("hidden");
+ $("screen-exam").classList.add("hidden");
+ $("screen-result").classList.add("hidden");
+ $("screen-block").classList.remove("hidden");
+ $("blockEmoji").textContent = emoji;
+ $("blockTitle").textContent = title;
+ $("blockText").textContent = text;
 }
 
 /* ---------- टाइमर ---------- */
 function fmt(sec) {
-  var m = Math.floor(sec / 60), s = sec % 60;
-  return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+ var m = Math.floor(sec / 60), s = sec % 60;
+ return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
 }
 function startTimer() {
-  startedAt = Date.now();
-  timerId = setInterval(function () {
-    elapsed = Math.floor((Date.now() - startedAt) / 1000);
-    $("timer").textContent = "" + fmt(elapsed);
-  }, 1000);
+ startedAt = Date.now();
+ timerId = setInterval(function () {
+ elapsed = Math.floor((Date.now() - startedAt) / 1000);
+ $("timer").textContent = "" + fmt(elapsed);
+ }, 1000);
 }
 function stopTimer() {
-  if (timerId) { clearInterval(timerId); timerId = null; }
-  elapsed = Math.floor((Date.now() - startedAt) / 1000);
+ if (timerId) { clearInterval(timerId); timerId = null; }
+ elapsed = Math.floor((Date.now() - startedAt) / 1000);
 }
 
 /* ---------- नाम-रोल लिस्ट में है या नहीं ---------- */
 function norm(s) { return String(s || "").replace(/\s+/g, " ").trim().toLowerCase(); }
 function rollNorm(s) { return String(s || "").replace(/\s+/g, "").replace(/^0+/, ""); }
 function inList(name, roll) {
-  var n = norm(name), r = rollNorm(roll);
-  for (var i = 0; i < STUDENTS.length; i++) {
-    var st = STUDENTS[i];
-    var nm = (norm(st.name) === n) || (st.alt && norm(st.alt) === n);
-    if (nm && rollNorm(st.roll) === r) return true;
-  }
-  return false;
+ var n = norm(name), r = rollNorm(roll);
+ for (var i = 0; i < STUDENTS.length; i++) {
+ var st = STUDENTS[i];
+ var nm = (norm(st.name) === n) || (st.alt && norm(st.alt) === n);
+ if (nm && rollNorm(st.roll) === r) return true;
+ }
+ return false;
 }
 function hasHindi(s) { return /[\u0900-\u097F]/.test(String(s || "")); }
 
 /* ---------- स्क्रीन 1 ---------- */
 $("startBtn").addEventListener("click", function () {
-  var n = $("name").value.trim().replace(/\s+/g, " ");
-  var r = $("roll").value.trim();
-  if (!n) { $("startErr").textContent = "First write your name."; $("name").focus(); return; }
-  if (!r) { $("startErr").textContent = "Write your roll number too."; $("roll").focus(); return; }
-  var c = $("code").value.replace(/\D/g, "");
-  if (!c) { $("startErr").textContent = "Enter the test code too (4 digits, given in the code video)."; $("code").focus(); return; }
-  if (!inList(n, r)) {
-    $("startErr").textContent = "This name-roll is not in the list — first comment on the video and get your name written.";
-    $("name").focus();
-    return;
-  }
-  if (c !== String(test.code)) {
-    $("startErr").textContent = "Wrong test code — enter the code given in the code video.";
-    $("code").focus();
-    return;
-  }
-  $("startErr").textContent = "";
-  student.name = n; student.roll = r;
-  answers = new Array(questions.length).fill(-1);
-  $("whoBar").textContent = test.short + " · " + n + " · रोल " + r;
-  $("screen-start").classList.add("hidden");
-  $("screen-exam").classList.remove("hidden");
-  buildExam();
-  startTimer();
-  window.scrollTo(0, 0);
+ var n = $("name").value.trim().replace(/\s+/g, " ");
+ var r = $("roll").value.trim();
+ if (!n) { $("startErr").textContent = "First write your name."; $("name").focus(); return; }
+ if (!r) { $("startErr").textContent = "Write your roll number too."; $("roll").focus(); return; }
+ var c = $("code").value.replace(/\D/g, "");
+ if (!c) { $("startErr").textContent = "Enter the test code too (4 digits, given in the code video)."; $("code").focus(); return; }
+ if (!inList(n, r)) {
+ $("startErr").textContent = "This name-roll is not in the list — first comment on the video and get your name written.";
+ $("name").focus();
+ return;
+ }
+ if (c !== String(test.code)) {
+ $("startErr").textContent = "Wrong test code — enter the code given in the code video.";
+ $("code").focus();
+ return;
+ }
+ $("startErr").textContent = "";
+ student.name = n; student.roll = r;
+ answers = new Array(questions.length).fill(-1);
+ $("whoBar").textContent = test.short + " · " + n + " · रोल " + r;
+ $("screen-start").classList.add("hidden");
+ $("screen-exam").classList.remove("hidden");
+ buildExam();
+ startTimer();
+ window.scrollTo(0, 0);
 });
 
 /* ---------- सवाल बनाओ ---------- */
 function buildExam() {
-  var list = $("qList");
-  list.innerHTML = "";
-  questions.forEach(function (item, qi) {
-    var card = document.createElement("div");
-    card.className = "q";
-    card.id = "q" + qi;
-    var h = document.createElement("div");
-    h.className = "qn";
-    h.textContent = "सवाल " + (qi + 1) + " / " + questions.length;
-    var t = document.createElement("div");
-    t.className = "qt";
-    t.textContent = item.q;
-    card.appendChild(h);
-    card.appendChild(t);
-    item.o.forEach(function (txt, oi) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "opt";
-      var k = document.createElement("span");
-      k.className = "k";
-      k.textContent = KANA[oi];
-      var s = document.createElement("span");
-      s.textContent = txt;
-      b.appendChild(k);
-      b.appendChild(s);
-      b.addEventListener("click", function () { pick(qi, oi); });
-      card.appendChild(b);
-    });
-    list.appendChild(card);
-  });
+ var list = $("qList");
+ list.innerHTML = "";
+ questions.forEach(function (item, qi) {
+ var card = document.createElement("div");
+ card.className = "q";
+ card.id = "q" + qi;
+ var h = document.createElement("div");
+ h.className = "qn";
+ h.textContent = "सवाल " + (qi + 1) + " / " + questions.length;
+ var t = document.createElement("div");
+ t.className = "qt";
+ t.textContent = item.q;
+ card.appendChild(h);
+ card.appendChild(t);
+ item.o.forEach(function (txt, oi) {
+ var b = document.createElement("button");
+ b.type = "button";
+ b.className = "opt";
+ var k = document.createElement("span");
+ k.className = "k";
+ k.textContent = KANA[oi];
+ var s = document.createElement("span");
+ s.textContent = txt;
+ b.appendChild(k);
+ b.appendChild(s);
+ b.addEventListener("click", function () { pick(qi, oi); });
+ card.appendChild(b);
+ });
+ list.appendChild(card);
+ });
 }
 
 function pick(qi, oi) {
-  answers[qi] = oi;
-  var card = $("q" + qi);
-  var opts = card.querySelectorAll(".opt");
-  for (var i = 0; i < opts.length; i++) opts[i].classList.toggle("sel", i === oi);
-  card.classList.add("done");
-  var done = answers.filter(function (v) { return v >= 0; }).length;
-  $("progBar").style.width = Math.round(done / questions.length * 100) + "%";
-  $("examErr").textContent = "";
+ answers[qi] = oi;
+ var card = $("q" + qi);
+ var opts = card.querySelectorAll(".opt");
+ for (var i = 0; i < opts.length; i++) opts[i].classList.toggle("sel", i === oi);
+ card.classList.add("done");
+ var done = answers.filter(function (v) { return v >= 0; }).length;
+ $("progBar").style.width = Math.round(done / questions.length * 100) + "%";
+ $("examErr").textContent = "";
 }
 
 /* ---------- जाँच ---------- */
 $("submitBtn").addEventListener("click", function () {
-  if (Date.now() > winEnd) {
-    showBlock("", "यह टेस्ट बंद हो गया है", test.title + " का समय ख़त्म हो गया। अब पेपर जमा नहीं हो सकता।");
-    return;
-  }
-  var missing = answers.indexOf(-1);
-  if (missing !== -1) {
-    $("examErr").textContent = "सवाल " + (missing + 1) + " का जवाब बाकी है। सारे सवाल भरो।";
-    $("q" + missing).scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
-  $("examErr").textContent = "";
-  stopTimer();
-  var correct = 0;
-  questions.forEach(function (item, qi) { if (answers[qi] === item.a) correct++; });
-  var pct = Math.round(correct / questions.length * 100);
-  var promoted = test.promote && pct >= PROMOTE_AT;
+ if (Date.now() > winEnd) {
+ showBlock("", "यह टेस्ट बंद हो गया है", test.title + " का समय ख़त्म हो गया। अब पेपर जमा नहीं हो सकता।");
+ return;
+ }
+ var missing = answers.indexOf(-1);
+ if (missing !== -1) {
+ $("examErr").textContent = "सवाल " + (missing + 1) + " का जवाब बाकी है। सारे सवाल भरो।";
+ $("q" + missing).scrollIntoView({ behavior: "smooth", block: "center" });
+ return;
+ }
+ $("examErr").textContent = "";
+ stopTimer();
+ var correct = 0;
+ questions.forEach(function (item, qi) { if (answers[qi] === item.a) correct++; });
+ var pct = Math.round(correct / questions.length * 100);
+ var promoted = test.promote && pct >= PROMOTE_AT;
 
-  showResult(correct, pct, promoted);
-  sendScore(correct, pct, promoted);
-  window.scrollTo(0, 0);
+ showResult(correct, pct, promoted);
+ sendScore(correct, pct, promoted);
+ window.scrollTo(0, 0);
 });
 
 function showResult(correct, pct, promoted) {
-  $("screen-exam").classList.add("hidden");
-  $("screen-result").classList.remove("hidden");
-  var hero = $("hero");
-  if (promoted) {
-    hero.className = "result-hero pass";
-    $("resultLine").textContent = "प्रमोट! अगली क्लास में";
-    $("resultSub").textContent = "शाबाश " + student.name + "! मास्टर छबीलाल खुश हैं।";
-  } else if (test.promote) {
-    hero.className = "result-hero fail";
-    $("resultLine").textContent = "इस बार नहीं, अगले एग्जाम में फिर कोशिश करो";
-    $("resultSub").textContent = "हिम्मत मत हारो " + student.name + ", अगली बार पक्का हो जाएगा।";
-  } else {
-    hero.className = "result-hero plain";
-    $("resultLine").textContent = "तुम्हारे नंबर आ गए";
-    $("resultSub").textContent = "शाबाश " + student.name + "! यह " + test.title + " था।";
-  }
-  $("pct").textContent = pct + "%";
-  $("chipScore").textContent = correct + " / " + questions.length + " सही";
-  $("chipTime").textContent = "" + fmt(elapsed);
+ $("screen-exam").classList.add("hidden");
+ $("screen-result").classList.remove("hidden");
+ var hero = $("hero");
+ if (promoted) {
+ hero.className = "result-hero pass";
+ $("resultLine").textContent = "प्रमोट! अगली क्लास में";
+ $("resultSub").textContent = "शाबाश " + student.name + "! मास्टर छबीलाल खुश हैं।";
+ } else if (test.promote) {
+ hero.className = "result-hero fail";
+ $("resultLine").textContent = "इस बार नहीं, अगले एग्जाम में फिर कोशिश करो";
+ $("resultSub").textContent = "हिम्मत मत हारो " + student.name + ", अगली बार पक्का हो जाएगा।";
+ } else {
+ hero.className = "result-hero plain";
+ $("resultLine").textContent = "तुम्हारे नंबर आ गए";
+ $("resultSub").textContent = "शाबाश " + student.name + "! यह " + test.title + " था।";
+ }
+ $("pct").textContent = pct + "%";
+ $("chipScore").textContent = correct + " / " + questions.length + " सही";
+ $("chipTime").textContent = "" + fmt(elapsed);
 
-  var rev = $("review");
-  rev.innerHTML = "";
-  questions.forEach(function (item, qi) {
-    var ok = answers[qi] === item.a;
-    var row = document.createElement("div");
-    row.className = "rev";
-    var m = document.createElement("div");
-    m.className = "mark";
-    m.textContent = ok ? "✔" : "✘";
-    var body = document.createElement("div");
-    var rt = document.createElement("div");
-    rt.className = "rt";
-    rt.textContent = (qi + 1) + ". " + item.q;
-    var ra = document.createElement("div");
-    ra.className = "ra";
-    if (ok) {
-      ra.innerHTML = "तुम्हारा जवाब: <b></b>";
-      ra.querySelector("b").textContent = item.o[item.a];
-    } else {
-      ra.innerHTML = "तुम्हारा जवाब: <s></s> · सही जवाब: <b></b>";
-      ra.querySelector("s").textContent = item.o[answers[qi]];
-      ra.querySelector("b").textContent = item.o[item.a];
-    }
-    body.appendChild(rt);
-    body.appendChild(ra);
-    row.appendChild(m);
-    row.appendChild(body);
-    rev.appendChild(row);
-  });
+ var rev = $("review");
+ rev.innerHTML = "";
+ questions.forEach(function (item, qi) {
+ var ok = answers[qi] === item.a;
+ var row = document.createElement("div");
+ row.className = "rev";
+ var m = document.createElement("div");
+ m.className = "mark";
+ m.innerHTML = ok ? CHECK_SVG : CROSS_SVG;
+ var body = document.createElement("div");
+ var rt = document.createElement("div");
+ rt.className = "rt";
+ rt.textContent = (qi + 1) + ". " + item.q;
+ var ra = document.createElement("div");
+ ra.className = "ra";
+ if (ok) {
+ ra.innerHTML = "तुम्हारा जवाब: <b></b>";
+ ra.querySelector("b").textContent = item.o[item.a];
+ } else {
+ ra.innerHTML = "तुम्हारा जवाब: <s></s> · सही जवाब: <b></b>";
+ ra.querySelector("s").textContent = item.o[answers[qi]];
+ ra.querySelector("b").textContent = item.o[item.a];
+ }
+ body.appendChild(rt);
+ body.appendChild(ra);
+ row.appendChild(m);
+ row.appendChild(body);
+ rev.appendChild(row);
+ });
 }
 
 /* ---------- स्कोर शीट में भेजो ---------- */
 function sendScore(correct, pct, promoted) {
-  if (!SHEET_URL || SHEET_URL.indexOf("http") !== 0) return;
-  var data = {
-    test: instanceId,
-    testName: test.title,
-    code: test.code,
-    name: student.name,
-    roll: student.roll,
-    correct: correct,
-    total: questions.length,
-    percent: pct,
-    result: promoted ? "प्रमोट" : "नहीं",
-    seconds: elapsed
-  };
-  try {
-    fetch(SHEET_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(data)
-    }).catch(function () {});
-  } catch (e) { /* शीट न हो तो भी नतीजा दिखे */ }
+ if (!SHEET_URL || SHEET_URL.indexOf("http") !== 0) return;
+ var data = {
+ test: instanceId,
+ testName: test.title,
+ code: test.code,
+ name: student.name,
+ roll: student.roll,
+ correct: correct,
+ total: questions.length,
+ percent: pct,
+ result: promoted ? "प्रमोट" : "नहीं",
+ seconds: elapsed
+ };
+ try {
+ fetch(SHEET_URL, {
+ method: "POST",
+ mode: "no-cors",
+ headers: { "Content-Type": "text/plain;charset=utf-8" },
+ body: JSON.stringify(data)
+ }).catch(function () {});
+ } catch (e) { /* शीट न हो तो भी नतीजा दिखे */ }
 }
 
 /* ---------- बाहर ---------- */
 $("againBtn").addEventListener("click", function () {
-  location.reload();
+ location.reload();
 });
 
 readLink();
