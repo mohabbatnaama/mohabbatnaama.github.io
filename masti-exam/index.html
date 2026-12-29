@@ -75,7 +75,7 @@
 <body>
 
 <header class="board">
-  <div class="bell">🔔</div>
+  <div class="bell"></div>
   <h1>मस्ती पब्लिक स्कूल</h1>
   <p class="sub" id="testSub">क्लास टेस्ट</p>
   <span class="teacher">मास्टर छबीलाल</span>
@@ -86,7 +86,7 @@
   <!-- ============ स्क्रीन 1: नाम + रोल नंबर ============ -->
   <section id="screen-start">
     <div class="card">
-      <h2>Write your name to open the paper 🎒</h2>
+      <h2>Write your name to open the paper</h2>
       <label for="name">Student name</label>
       <input id="name" type="text" autocomplete="off" autocapitalize="words" placeholder="e.g. Chintu" maxlength="40">
       <label for="roll">Roll number</label>
@@ -96,7 +96,7 @@
       <p class="hint" id="countHint">10 सवाल। हर सवाल के 4 जवाब में से एक सही है।</p>
       <div class="dates" id="datesBox"></div>
       <p class="err" id="startErr"></p>
-      <button class="btn green" id="startBtn" style="margin-top:14px">Open paper ✏️</button>
+      <button class="btn green" id="startBtn" style="margin-top:14px">Open paper</button>
       <ul class="testlist" id="testList"></ul>
     </div>
   </section>
@@ -104,7 +104,7 @@
   <!-- ============ स्क्रीन: टेस्ट बंद / खुला नहीं / तैयार नहीं ============ -->
   <section id="screen-block" class="hidden">
     <div class="card">
-      <div class="big-emoji" id="blockEmoji">🔒</div>
+      <div class="big-emoji" id="blockEmoji"></div>
       <h2 id="blockTitle">यह टेस्ट बंद हो गया है</h2>
       <p id="blockText"></p>
       <a class="btn green" id="blockBtn" href="?test=weekly">अभी चालू टेस्ट खोलो</a>
@@ -115,12 +115,12 @@
   <section id="screen-exam" class="hidden">
     <div class="bar">
       <span class="who" id="whoBar">—</span>
-      <span class="timer" id="timer">⏱ 00:00</span>
+      <span class="timer" id="timer">00:00</span>
     </div>
     <div class="progress"><i id="progBar"></i></div>
     <div id="qList"></div>
     <p class="err" id="examErr"></p>
-    <button class="btn green" id="submitBtn" style="margin-top:16px">जाँच करो 🎯</button>
+    <button class="btn green" id="submitBtn" style="margin-top:16px">जाँच करो</button>
     <p class="foot">सारे सवाल का जवाब देने के बाद जाँच करो।</p>
   </section>
 
@@ -139,7 +139,7 @@
       <h2>कौन सा जवाब सही था?</h2>
       <div id="review"></div>
     </div>
-    <button class="btn" id="againBtn">बाहर जाओ 🔁</button>
+    <button class="btn" id="againBtn">बाहर जाओ</button>
     <p class="foot">मस्ती पब्लिक स्कूल · मास्टर छबीलाल</p>
   </section>
 
@@ -153,11 +153,11 @@
    जो बच्चा इस लिस्ट में नहीं है, उसका पेपर नहीं खुलेगा।
    ================================================================ */
 var STUDENTS = [
-  { name: "Chintu", roll: "1" },
-  { name: "Mintu",  roll: "2" },
-  { name: "Golu",   roll: "3" },
-  { name: "Pinki",  roll: "4" },
-  { name: "Bublu",  roll: "5" }
+  { name: "Chintu", alt: "चिंटू", roll: "1" },
+  { name: "Mintu",  alt: "मिंटू", roll: "2" },
+  { name: "Golu",   alt: "गोलू",  roll: "3" },
+  { name: "Pinki",  alt: "पिंकी", roll: "4" },
+  { name: "Bublu",  alt: "बबलू",  roll: "5" }
 ];
 
 /* ================================================================
@@ -273,21 +273,21 @@ function readLink() {
   $("testSub").textContent = test.title + (questions.length ? " — " + questions.length + " सवाल" : "");
   document.title = "मस्ती पब्लिक स्कूल — " + test.title;
 
-  if (!okSunday) { showBlock("❓", "यह लिंक सही नहीं है", "टेस्ट का लिंक रविवार की तारीख़ का होना चाहिए। स्कूल से मिला लिंक फिर से खोलो।"); return; }
-  if (!questions.length) { showBlock("🛠️", "यह टेस्ट अभी तैयार नहीं है", test.title + " के सवाल अभी भर रहे हैं। अभी हफ़्ते का टेस्ट चालू है।"); return; }
+  if (!okSunday) { showBlock("", "यह लिंक सही नहीं है", "टेस्ट का लिंक रविवार की तारीख़ का होना चाहिए। स्कूल से मिला लिंक फिर से खोलो।"); return; }
+  if (!questions.length) { showBlock("", "यह टेस्ट अभी तैयार नहीं है", test.title + " के सवाल अभी भर रहे हैं। अभी हफ़्ते का टेस्ट चालू है।"); return; }
 
   var now = istNow();
   if (now < winStart) {
-    showBlock("⏰", "यह टेस्ट अभी खुला नहीं है", test.title + " खुलेगा " + hindiDate(winStart) + ", " + hindiTime(winStart) + "।");
+    showBlock("", "यह टेस्ट अभी खुला नहीं है", test.title + " खुलेगा " + hindiDate(winStart) + ", " + hindiTime(winStart) + "।");
     return;
   }
   if (now > winEnd) {
-    showBlock("🔒", "यह टेस्ट बंद हो गया है", test.title + " का समय " + hindiDate(winEnd) + ", " + hindiTime(winEnd) + " पर ख़त्म हो गया। अब इस लिंक से पेपर नहीं खुलेगा।");
+    showBlock("", "यह टेस्ट बंद हो गया है", test.title + " का समय " + hindiDate(winEnd) + ", " + hindiTime(winEnd) + " पर ख़त्म हो गया। अब इस लिंक से पेपर नहीं खुलेगा।");
     return;
   }
 
   /* खुला है — जानकारी दिखाओ */
-  $("datesBox").textContent = "🗓️ " + test.title + " · खुला: " + hindiDate(winStart) + ", " + hindiTime(winStart) + " · बंद: " + hindiDate(winEnd) + ", " + hindiTime(winEnd);
+  $("datesBox").textContent = "" + test.title + " · खुला: " + hindiDate(winStart) + ", " + hindiTime(winStart) + " · बंद: " + hindiDate(winEnd) + ", " + hindiTime(winEnd);
   $("countHint").textContent = questions.length + " सवाल। हर सवाल के 4 जवाब में से एक सही है।";
 
   var ul = $("testList");
@@ -322,7 +322,7 @@ function startTimer() {
   startedAt = Date.now();
   timerId = setInterval(function () {
     elapsed = Math.floor((Date.now() - startedAt) / 1000);
-    $("timer").textContent = "⏱ " + fmt(elapsed);
+    $("timer").textContent = "" + fmt(elapsed);
   }, 1000);
 }
 function stopTimer() {
@@ -336,7 +336,9 @@ function rollNorm(s) { return String(s || "").replace(/\s+/g, "").replace(/^0+/,
 function inList(name, roll) {
   var n = norm(name), r = rollNorm(roll);
   for (var i = 0; i < STUDENTS.length; i++) {
-    if (norm(STUDENTS[i].name) === n && rollNorm(STUDENTS[i].roll) === r) return true;
+    var st = STUDENTS[i];
+    var nm = (norm(st.name) === n) || (st.alt && norm(st.alt) === n);
+    if (nm && rollNorm(st.roll) === r) return true;
   }
   return false;
 }
@@ -350,11 +352,6 @@ $("startBtn").addEventListener("click", function () {
   if (!r) { $("startErr").textContent = "Write your roll number too."; $("roll").focus(); return; }
   var c = $("code").value.replace(/\D/g, "");
   if (!c) { $("startErr").textContent = "Enter the test code too (4 digits, given in the code video)."; $("code").focus(); return; }
-  if (hasHindi(n) || hasHindi(r)) {
-    $("startErr").textContent = "Write the name and roll number in English (A-Z, 0-9), not in Hindi.";
-    $("name").focus();
-    return;
-  }
   if (!inList(n, r)) {
     $("startErr").textContent = "This name-roll is not in the list — first comment on the video and get your name written.";
     $("name").focus();
@@ -424,7 +421,7 @@ function pick(qi, oi) {
 /* ---------- जाँच ---------- */
 $("submitBtn").addEventListener("click", function () {
   if (Date.now() > winEnd) {
-    showBlock("🔒", "यह टेस्ट बंद हो गया है", test.title + " का समय ख़त्म हो गया। अब पेपर जमा नहीं हो सकता।");
+    showBlock("", "यह टेस्ट बंद हो गया है", test.title + " का समय ख़त्म हो गया। अब पेपर जमा नहीं हो सकता।");
     return;
   }
   var missing = answers.indexOf(-1);
@@ -451,7 +448,7 @@ function showResult(correct, pct, promoted) {
   var hero = $("hero");
   if (promoted) {
     hero.className = "result-hero pass";
-    $("resultLine").textContent = "प्रमोट! अगली क्लास में 🎉";
+    $("resultLine").textContent = "प्रमोट! अगली क्लास में";
     $("resultSub").textContent = "शाबाश " + student.name + "! मास्टर छबीलाल खुश हैं।";
   } else if (test.promote) {
     hero.className = "result-hero fail";
@@ -459,12 +456,12 @@ function showResult(correct, pct, promoted) {
     $("resultSub").textContent = "हिम्मत मत हारो " + student.name + ", अगली बार पक्का हो जाएगा।";
   } else {
     hero.className = "result-hero plain";
-    $("resultLine").textContent = "तुम्हारे नंबर आ गए ✏️";
+    $("resultLine").textContent = "तुम्हारे नंबर आ गए";
     $("resultSub").textContent = "शाबाश " + student.name + "! यह " + test.title + " था।";
   }
   $("pct").textContent = pct + "%";
   $("chipScore").textContent = correct + " / " + questions.length + " सही";
-  $("chipTime").textContent = "⏱ " + fmt(elapsed);
+  $("chipTime").textContent = "" + fmt(elapsed);
 
   var rev = $("review");
   rev.innerHTML = "";
@@ -474,7 +471,7 @@ function showResult(correct, pct, promoted) {
     row.className = "rev";
     var m = document.createElement("div");
     m.className = "mark";
-    m.textContent = ok ? "✅" : "❌";
+    m.textContent = ok ? "✔" : "✘";
     var body = document.createElement("div");
     var rt = document.createElement("div");
     rt.className = "rt";
