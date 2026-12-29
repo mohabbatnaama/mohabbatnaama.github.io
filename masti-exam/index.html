@@ -102,7 +102,16 @@
   </section>
 
   <!-- ============ स्क्रीन: टेस्ट बंद / खुला नहीं / तैयार नहीं ============ -->
-  <section id="screen-block" class="hidden">
+  <section id="screen-done" class="hidden">
+ <div class="card">
+  <div class="big-emoji">✔</div>
+  <h2>You already gave this test</h2>
+  <p id="doneLine">इस हफ़्ते का टेस्ट दे चुके हो — अगले हफ़्ते फिर आना। वीडियो देखकर सीख लो।</p>
+  <div class="dates" id="doneScore"></div>
+ </div>
+ </section>
+
+ <section id="screen-block" class="hidden">
   <div class="card">
   <div class="big-emoji" id="blockEmoji"></div>
   <h2 id="blockTitle">यह टेस्ट बंद हो गया है</h2>
@@ -366,14 +375,51 @@ $("startBtn").addEventListener("click", function () {
  }
  $("startErr").textContent = "";
  student.name = n; student.roll = r;
+ $("startBtn").disabled = true;
+ $("startBtn").textContent = "Checking…";
+ lookupScore(function (d) {
+  $("startBtn").disabled = false;
+  $("startBtn").textContent = "Open paper";
+  if (d && d.found) { showDone(d); return; }
+  openPaper();
+ });
+});
+
+function showDone(d) {
+ $("screen-start").classList.add("hidden");
+ $("screen-exam").classList.add("hidden");
+ $("screen-block").classList.add("hidden");
+ $("screen-done").classList.remove("hidden");
+ $("doneScore").textContent = "Score: " + d.correct + " / " + d.total + " correct · " + d.percent + "%";
+ window.scrollTo(0, 0);
+}
+
+function lookupScore(cb) {
+ if (!SHEET_URL || SHEET_URL.indexOf("http") !== 0) { cb(null); return; }
+ var finished = false;
+ var timer = setTimeout(function () { if (!finished) { finished = true; cb(null); } }, 7000);
+ window.__mpsLookup = function (d) {
+  if (finished) return;
+  finished = true; clearTimeout(timer); cb(d);
+ };
+ var url = SHEET_URL + "?action=lookup&test=" + encodeURIComponent(instanceId) +
+  "&name=" + encodeURIComponent(student.name) + "&roll=" + encodeURIComponent(student.roll) +
+  "&callback=__mpsLookup";
+ var sc = document.createElement("script");
+ sc.src = url;
+ sc.onerror = function () { if (!finished) { finished = true; clearTimeout(timer); cb(null); } };
+ document.body.appendChild(sc);
+}
+
+function openPaper() {
  answers = new Array(questions.length).fill(-1);
- $("whoBar").textContent = test.short + " · " + n + " · रोल " + r;
+ $("whoBar").textContent = test.short + " · " + student.name + " · रोल " + student.roll;
  $("screen-start").classList.add("hidden");
  $("screen-exam").classList.remove("hidden");
  buildExam();
  startTimer();
  window.scrollTo(0, 0);
-});
+}
 
 /* ---------- सवाल बनाओ ---------- */
 function buildExam() {
