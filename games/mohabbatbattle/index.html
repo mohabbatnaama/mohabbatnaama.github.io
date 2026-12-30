@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1420">
+<title>मोहब्बत बैटल 3D · मोहब्बत नामा</title>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="game.css">
+<script>window.MN={"game":"मोहब्बत बैटल 3D","version":"1.0","email":"mohabbatnaamastudio@proton.me","home":"../../index.html"};</script>
+</head>
+<body class="mn-dark">
+<div id="app">
+  <canvas id="cv"></canvas>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div id="chips">
+      <div class="chip"><b id="kills">0</b><span>किल</span></div>
+      <div class="chip"><b id="coins">0</b><span>सिक्के</span></div>
+    </div>
+
+    <div id="topmid">
+      <div id="alive">8 खिलाड़ी बचे</div>
+      <div id="zone">ज़ोन 2:30</div>
+    </div>
+
+    <canvas id="mini" width="150" height="150"></canvas>
+
+    <button id="btn-mod" type="button" aria-label="मॉड मेन्यू खोलें">मॉड</button>
+
+    <div id="hpwrap">
+      <div class="hpbar"><i id="hpfill"></i></div>
+      <div id="hptext">100</div>
+    </div>
+
+    <div id="modon" class="hide">मॉड चालू</div>
+
+    <div id="weapons">
+      <button class="wchip" data-w="0" type="button">पिस्तौल</button>
+      <button class="wchip" data-w="1" type="button">राइफ़ल</button>
+      <button class="wchip" data-w="2" type="button">शॉटगन</button>
+      <button class="wchip" data-w="3" type="button">स्नाइपर</button>
+    </div>
+
+    <div id="stick" aria-label="चलने का जॉयस्टिक"><i class="knob"></i></div>
+
+    <div id="actions">
+      <button id="btn-reload" type="button" aria-label="गोली भरो">भरो</button>
+      <button id="btn-fire" type="button" aria-label="गोली चलाओ"><span></span></button>
+    </div>
+
+    <div id="ammo">12 / 12</div>
+    <div id="cross"></div>
+    <div id="hitmark"></div>
+    <div id="dmgflash"></div>
+  </div>
+
+  <!-- मॉड मेन्यू -->
+  <div id="modpanel" class="hide">
+    <div class="mp-head">
+      <span class="mp-dot"></span>
+      <h3>मॉड मेन्यू</h3>
+      <button id="mp-close" type="button">बंद</button>
+    </div>
+    <div class="mp-row" data-mod="god"><span>जान न ख़त्म</span><i class="sw"></i></div>
+    <div class="mp-row" data-mod="ammo"><span>गोली न ख़त्म</span><i class="sw"></i></div>
+    <div class="mp-row" data-mod="weapons"><span>सारे हथियार खुले</span><i class="sw"></i></div>
+    <div class="mp-row" data-mod="speed"><span>दौड़ तेज़</span><i class="sw"></i></div>
+    <div class="mp-row mp-btnrow" data-act="coins"><span>सिक्के +500</span><b>+</b></div>
+    <p class="mp-note">ये सिर्फ़ तुम्हारे फ़ोन में चलता है, किसी सर्वर से नहीं जुड़ता।</p>
+  </div>
+
+  <!-- मुख्य स्क्रीन -->
+  <div id="menu" class="screen">
+    <div class="logo-big">मोहब्बत बैटल</div>
+    <div class="logo-sub">3D बैटल · 8 खिलाड़ी · मॉड मेन्यू</div>
+    <p class="lead">छोटे अखाड़े में 7 दुश्मन। जो आख़िर तक टिकेगा वही जीतेगा। बंदूक चुनो, निशाना लगाओ, ज़ोन से बाहर मत रहना। ऊपर <b>मॉड</b> बटन से मॉड मेन्यू खुलेगा।</p>
+    <div class="stats">
+      <div><b id="m-best">0</b><span>सबसे ज़्यादा किल</span></div>
+      <div><b id="m-coins">0</b><span>सिक्के</span></div>
+    </div>
+    <button id="btn-play" class="big" type="button">खेल शुरू करो</button>
+    <div class="hint">बायाँ जॉयस्टिक: चलना · दायाँ खींचो: निशाना · गोली बटन: फ़ायर · R: गोली भरो · 1-4: हथियार</div>
+  </div>
+
+  <!-- खेल खत्म -->
+  <div id="over" class="screen hide">
+    <div class="logo-big" id="ov-title">तुम गिर गए</div>
+    <p class="lead" id="ov-text"></p>
+    <button id="btn-again" class="big" type="button">फिर खेलो</button>
+    <button id="btn-home" class="ghost" type="button">मुख्य स्क्रीन</button>
+  </div>
+
+  <div id="toast"></div>
+  <div id="qa-out" hidden></div>
+</div>
+
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+<script src="brand.js"></script>
+</body>
+</html>
