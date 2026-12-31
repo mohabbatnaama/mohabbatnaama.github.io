@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b2236">
+<title>तीरंदाज़ी 3D · मोहब्बत नामा</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="brand.css">
+<script>window.MN={"game":"तीरंदाज़ी 3D","version":"1.0","email":"mohabbatnaamastudio@proton.me","home":"../../index.html"};</script>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <div class="row">
+      <div id="lives"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <div id="score">0</div>
+      <div id="best">सबसे अच्छा 0</div>
+    </div>
+    <div id="lvl">लेवल 1 · 0/30 अंक</div>
+  </div>
+  <canvas id="cv"></canvas>
+
+  <div id="toast"></div>
+  <div id="wind">हवा: शांत</div>
+  <div id="tap">निशाना लगते ही दबाओ</div>
+
+  <div id="menu" class="screen">
+    <h1>तीरंदाज़ी 3D</h1>
+    <p class="lead">घास के मैदान में धनुष लेकर खड़े तीरंदाज़ हो। सामने लक्ष्य पर निशाना धीरे-धीरे आगे-पीछे हिल रहा है — ठीक बीच में आए तभी दबाओ। बीच में लगे तो दस अंक, बाहर लगे तो कम, चूक गए तो एक जान जाएगी। हवा भी तीर को धकेलती है।</p>
+    <div class="stats"><div><b id="m-best">0</b><span>सबसे ज़्यादा अंक</span></div><div><b id="m-lvl">1</b><span>सबसे ऊँचा लेवल</span></div></div>
+    <button id="btn-play" class="big">धनुष उठाओ</button>
+    <div class="hint">तीन जान। लेवल 1 में 30 अंक चाहिए, आगे हर लेवल पर 20 ज़्यादा — और लक्ष्य दूर जाता जाएगा।</div>
+  </div>
+
+  <div id="over" class="screen hide">
+    <h1 id="ov-title">तीर खत्म</h1>
+    <p id="ov-text" class="lead"></p>
+    <button id="btn-retry" class="big">फिर निशाना</button>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+<script src="brand.js"></script>
+</body>
+</html>
