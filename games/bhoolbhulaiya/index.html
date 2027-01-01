@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b2236">
+<title>भूलभुलैया 3D · मोहब्बत नामा</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="brand.css">
+<script>window.MN={"game":"भूलभुलैया 3D","version":"1.0","email":"mohabbatnaamastudio@proton.me","home":"../../index.html"};</script>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <div class="row">
+      <div id="lives"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      <div id="score">0</div>
+      <div id="best">सबसे अच्छा 0</div>
+    </div>
+    <div id="lvl">लेवल 1 · 0/3 सिक्के</div>
+  </div>
+  <canvas id="cv"></canvas>
+
+  <div id="toast"></div>
+  <div id="tap">बाएँ/दाएँ मुड़ो — रास्ता खुला हो तो लड़का खुद चलता है</div>
+  <div id="turns"><button id="btn-left" type="button">◀ बाएँ</button><button id="btn-right" type="button">दाएँ ▶</button></div>
+
+  <div id="menu" class="screen">
+    <h1>भूलभुलैया 3D</h1>
+    <p class="lead">हरी दीवारों वाली भूलभुलैया में लड़का अपने आप चलता है। रास्ता सीधा हो तो चलता जाएगा, दीवार आने पर रुक जाएगा — तब बाएँ या दाएँ मोड़ो। रास्ते में सोने के सिक्के उठाओ और हरी बत्ती वाला दरवाज़ा ढूँढ़ो। पीछे एक पहरेदार घूम रहा है — उससे बचो, छू गया तो एक जान जाएगी।</p>
+    <div class="stats"><div><b id="m-best">0</b><span>सबसे ज़्यादा अंक</span></div><div><b id="m-lvl">1</b><span>सबसे ऊँचा लेवल</span></div></div>
+    <button id="btn-play" class="big">भूलभुलैया में उतरो</button>
+    <div class="hint">तीन जान। हर लेवल में तीन सिक्के और एक दरवाज़ा; आगे लेवल बड़ी और उलझी हुई।</div>
+  </div>
+
+  <div id="over" class="screen hide">
+    <h1 id="ov-title">पकड़े गए</h1>
+    <p id="ov-text" class="lead"></p>
+    <button id="btn-retry" class="big">फिर उतरो</button>
+  </div>
+</div>
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+<script src="brand.js"></script>
+</body>
+</html>
