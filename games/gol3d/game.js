@@ -36,14 +36,27 @@ function grassTex(){
   var t=new T.CanvasTexture(c); t.wrapS=t.wrapT=T.RepeatWrapping; t.repeat.set(24,24); return t;
 }
 function crowdTex(){
-  var c=cvs(256,128), g=c.getContext('2d');
-  g.fillStyle='#243040'; g.fillRect(0,0,256,128);
-  var cols=['#e8d7a8','#d9b0a0','#9fc0e8','#e8a0a0','#b8d8a0','#f0e0c0','#c0a8e0'];
-  for (var i=0;i<1500;i++){
-    g.fillStyle=cols[Math.floor(Math.random()*cols.length)];
-    g.beginPath(); g.arc(Math.random()*256, Math.random()*128, 2.2, 0, Math.PI*2); g.fill();
+  var W=512,H=128, c=cvs(W,H), g=c.getContext('2d');
+  g.fillStyle='#1a2130'; g.fillRect(0,0,W,H);
+  var shirts=['#2f4a63','#5a3140','#3f5140','#4a4030','#2b3a52','#5c4a3a','#3a3550','#6b5340','#243a3a','#513a2c'];
+  var skins=['#a87a52','#8d6440','#c19468','#7d5a3c','#b08458'];
+  for (var row=0; row<6; row++){
+    var y = 10 + row*20;
+    g.fillStyle='rgba(0,0,0,0.30)'; g.fillRect(0, y+7, W, 5);
+    for (var x=-6; x<W+10; x+=17){
+      var jx = x + (Math.random()*5-2.5), jy = y + (Math.random()*3-1.5);
+      var sh = shirts[Math.floor(Math.random()*shirts.length)];
+      g.fillStyle = sh;
+      g.beginPath();
+      g.moveTo(jx-7.5, jy+11); g.quadraticCurveTo(jx-7, jy+3.5, jx, jy+3.2);
+      g.quadraticCurveTo(jx+7, jy+3.5, jx+7.5, jy+11); g.closePath(); g.fill();
+      g.fillStyle = skins[Math.floor(Math.random()*skins.length)];
+      g.beginPath(); g.arc(jx, jy, 3.6, 0, Math.PI*2); g.fill();
+      g.fillStyle = 'rgba(0,0,0,0.45)';
+      g.beginPath(); g.arc(jx, jy-1.4, 3.4, Math.PI, Math.PI*2); g.fill();
+    }
   }
-  var t=new T.CanvasTexture(c); t.wrapS=t.wrapT=T.RepeatWrapping; t.repeat.set(6,1); return t;
+  var t=new T.CanvasTexture(c); t.wrapS=t.wrapT=T.RepeatWrapping; t.repeat.set(3,2); return t;
 }
 
 var renderer = new T.WebGLRenderer({ canvas:cv, antialias:true });
@@ -177,15 +190,26 @@ var goalGroup = new T.Group();
   }
   var bar = new T.Mesh(new T.CylinderGeometry(POST, POST, GOAL_W + POST*2, 10), white);
   bar.rotation.z = Math.PI/2; bar.position.set(0, GOAL_H, 0); bar.castShadow = true; goalGroup.add(bar);
-  var netM = new T.MeshBasicMaterial({ color:0xdfe9f2, transparent:true, opacity:0.28, side:T.DoubleSide });
-  var back = new T.Mesh(new T.PlaneGeometry(GOAL_W, GOAL_H), netM);
-  back.position.set(0, GOAL_H/2, -1.5); goalGroup.add(back);
-  for (var s2=-1;s2<=1;s2+=2){
-    var side = new T.Mesh(new T.PlaneGeometry(1.5, GOAL_H), netM);
-    side.position.set(s2*GOAL_W/2, GOAL_H/2, -0.75); side.rotation.y = Math.PI/2; goalGroup.add(side);
+  var nc = cvs(32,32), ng = nc.getContext('2d');
+  ng.clearRect(0,0,32,32);
+  ng.strokeStyle = 'rgba(255,255,255,0.92)'; ng.lineWidth = 1.6;
+  ng.beginPath(); ng.moveTo(0,1); ng.lineTo(32,1); ng.moveTo(1,0); ng.lineTo(1,32); ng.stroke();
+  var netTex = new T.CanvasTexture(nc);
+  netTex.wrapS = netTex.wrapT = T.RepeatWrapping;
+  function netMat(rx, ry){
+    var t2 = netTex.clone(); t2.needsUpdate = true;
+    t2.wrapS = t2.wrapT = T.RepeatWrapping; t2.repeat.set(rx, ry);
+    return new T.MeshBasicMaterial({ map:t2, transparent:true, opacity:0.9, side:T.DoubleSide, depthWrite:false });
   }
-  var top = new T.Mesh(new T.PlaneGeometry(GOAL_W, 1.5), netM);
-  top.rotation.x = Math.PI/2; top.position.set(0, GOAL_H, -0.75); goalGroup.add(top);
+  var DEPTH = 1.5;
+  var back = new T.Mesh(new T.PlaneGeometry(GOAL_W, GOAL_H), netMat(14, 8));
+  back.position.set(0, GOAL_H/2, DEPTH); goalGroup.add(back);
+  for (var s2=-1;s2<=1;s2+=2){
+    var side = new T.Mesh(new T.PlaneGeometry(DEPTH, GOAL_H), netMat(6, 8));
+    side.position.set(s2*GOAL_W/2, GOAL_H/2, DEPTH/2); side.rotation.y = Math.PI/2; goalGroup.add(side);
+  }
+  var top = new T.Mesh(new T.PlaneGeometry(GOAL_W, DEPTH), netMat(14, 6));
+  top.rotation.x = Math.PI/2; top.position.set(0, GOAL_H, DEPTH/2); goalGroup.add(top);
   goalGroup.position.set(0, 0, GOAL_Z);
   scene.add(goalGroup);
 })();
